@@ -100,7 +100,7 @@ def fullmouth(uid="fm", cls=""):
 {row(250, False)}
 <path class="dr" d="M58 200 H342" stroke="#7FF3EC" stroke-width="2" stroke-dasharray="6 6"/>
 <path class="dr" d="M348 160 V240 M340 168 L348 160 L356 168 M340 232 L348 240 L356 232" stroke="#7FF3EC" stroke-width="2"/>
-<text x="200" y="330" text-anchor="middle" fill="#7FF3EC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="3" stroke="none">BITE · FUNCTION · AESTHETICS</text>
+<text x="200" y="330" text-anchor="middle" fill="#7FF3EC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="3" stroke="none">BITE · FUNCTION · SMILE</text>
 """
     return _wrap(uid, body, cls, "Illustration of upper and lower arches restored with a balanced bite")
 

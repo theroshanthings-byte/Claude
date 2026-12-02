@@ -54,7 +54,7 @@ PAGES["dental-implants.html"] = dict(
         ("How long does the full implant treatment take?", "Placing the implant takes about an hour. The bone then needs typically 2–4 months to bond with it before the final crown is fixed. Cases that need bone grafting can take longer. We give you a precise timeline at your consultation."),
         ("How long do dental implants last?", "With good brushing, flossing and regular check-ups, implants can last for decades. The crown on top may need replacement after many years of wear."),
         ("Am I too old for dental implants?", "Age alone isn't a barrier. What matters is your general health, gum health and bone. Many patients in their 60s and 70s get implants. We assess you individually."),
-        ("Can I get an implant if I have diabetes or smoke?", "Often, yes. Well-controlled diabetes is usually fine. Smoking slows healing and increases the risk of failure, so we'll discuss reducing or stopping before treatment."),
+        ("Can I get an implant if I have a medical condition or smoke?", "Often, yes. Most well-managed medical conditions don't rule out implants. We review your health history before planning. Smoking slows healing and increases the risk of failure, so we'll discuss reducing or stopping before treatment."),
         ("What does a dental implant cost in Tiruppur?", "It depends on the number of implants, the implant system, whether bone grafting is needed and the crown material. You'll get a clear, itemised quote after your examination. Ask us about EMI options."),
         ("Can I get teeth on the same day?", "In selected cases with good bone, a temporary tooth can be placed soon after the implant. Whether it suits you depends on your scans; we'll tell you honestly at the consultation."),
     ],
@@ -196,7 +196,7 @@ PAGES["full-mouth-rehabilitation.html"] = dict(
         ("food", "Chew properly again", "Even contacts across your bite make eating comfortable."),
         ("face", "Better facial support", "Restoring tooth height can soften a collapsed or aged look."),
         ("shield", "Long-term stability", "A planned bite protects new and natural teeth from overload."),
-        ("smile", "A smile you'll show", "Function and aesthetics are designed together."),
+        ("smile", "A smile you'll show", "How your teeth work and how they look are designed together."),
     ],
     steps=[
         ("Complete examination", "Teeth, gums, bite, jaw joints, X-rays and scans: the full picture.", "Visit 1"),
