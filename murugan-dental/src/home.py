@@ -145,7 +145,7 @@ def build_home():
 <section class="sec doc-sec" id="doctor">
   <div class="wrap doc-grid">
     <div class="doc-card" data-r="clip">
-      <span class="sig-name">Dr. Hemalathaa<small>Lead Dentist · Murugan Dental</small></span>
+      <span class="sig-name">Dr. Hemalathaa<small>Lead Dentist</small></span>
       <img src="{DOCTOR_IMG}/v1/fit/w_800,h_1130,q_90,enc_auto/dr-hemalathaa.png" alt="Portrait of Dr. Hemalathaa" width="514" height="725" loading="lazy">
     </div>
     <div>

@@ -371,7 +371,7 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
 .mbar { display: none; }
 .totop { position: fixed; right: 30px; bottom: 100px; z-index: 54; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; place-items: center; color: var(--navy); cursor: pointer; opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s var(--ease); }
 .totop.show { opacity: 1; transform: none; }
-.totop svg { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
+.totop svg:first-child { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
 .totop circle { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 138; stroke-dashoffset: var(--p, 138); }
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--teal), var(--navy)); transform-origin: left; transform: scaleX(0); z-index: 70; }
 
