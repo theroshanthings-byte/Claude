@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -8,7 +8,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@prisma/client", "bcryptjs"],
   async headers() {

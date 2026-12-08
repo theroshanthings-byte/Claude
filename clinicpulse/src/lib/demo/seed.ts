@@ -4,7 +4,8 @@
  * doctor and competitor names are invented, and all numbers are generated.
  * Deterministic (seeded PRNG) so metrics are reproducible; dates are relative to "now".
  */
-import { randomUUID } from "crypto";
+import { randomUUID as uuid } from "crypto";
+const randomUUID = (): string => uuid();
 import type { PrismaClient, AppointmentStatus, EnquiryStatus } from "@prisma/client";
 import Decimal from "decimal.js";
 import { zonedParts, zonedTimeToUtc } from "../locale";
