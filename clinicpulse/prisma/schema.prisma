@@ -1,0 +1,489 @@
+// ClinicPulse data model.
+// Tenant boundary: every business record carries clinicId (and clinics belong to an organisation).
+// Money is stored as Decimal(14,2) - never floating point. Timestamps are stored in UTC.
+// No clinical data (diagnoses, notes, prescriptions, images) is stored by design.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MANAGER
+  DOCTOR
+  RECEPTIONIST
+  VIEWER
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  BOOKED
+  LOST
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum Priority {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model Plan {
+  key          String         @id // starter | growth | professional | enterprise
+  name         String
+  entitlements Json // { maxClinics, maxBranches, maxDoctors, features: string[] }
+  organisations Organisation[]
+}
+
+model Organisation {
+  id          String       @id @default(cuid())
+  name        String
+  planKey     String       @default("growth")
+  plan        Plan         @relation(fields: [planKey], references: [key])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+  clinics     Clinic[]
+  memberships Membership[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  memberships  Membership[]
+  sessions     Session[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  userId         String
+  organisationId String
+  role           Role
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organisationId])
+}
+
+model Session {
+  id             String   @id @default(cuid())
+  tokenHash      String   @unique
+  userId         String
+  organisationId String
+  clinicId       String?
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Clinic {
+  id             String       @id @default(cuid())
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  name           String
+  specialty      String       @default("multispecialty")
+  country        String       @default("IN") // IN | US
+  currency       String       @default("INR")
+  locale         String       @default("en-IN")
+  timezone       String       @default("Asia/Kolkata")
+  dateFormat     String       @default("DD/MM/YYYY")
+  taxRatePct     Decimal      @default(0) @db.Decimal(5, 2)
+  revenueBasis   String       @default("collected") // collected | billed
+  settings       Json         @default("{}") // alert thresholds, funnel stages, follow-up intervals
+  isDemo         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+
+  branches        Branch[]
+  doctors         Doctor[]
+  services        Service[]
+  channels        Channel[]
+  patients        Patient[]
+  enquiries       Enquiry[]
+  appointments    Appointment[]
+  transactions    Transaction[]
+  expenses        Expense[]
+  marketingSpends MarketingSpend[]
+  reviews         Review[]
+  competitors     Competitor[]
+  goals           Goal[]
+  tasks           GrowthTask[]
+  notifications   Notification[]
+  imports         DataImport[]
+  auditLogs       AuditLog[]
+  recommendations RecommendationState[]
+
+  @@index([organisationId])
+}
+
+model Branch {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name      String
+  city      String?
+  // Opening hours per weekday 0-6 (Sun-Sat): [[openMin, closeMin]] or [] when closed
+  hours     Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  doctors      Doctor[]
+  appointments Appointment[]
+  enquiries    Enquiry[]
+  transactions Transaction[]
+  expenses     Expense[]
+
+  @@index([clinicId])
+}
+
+model Doctor {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  branchId  String?
+  branch    Branch?  @relation(fields: [branchId], references: [id])
+  name      String
+  specialty String?
+  // Working minutes per weekday 0-6: { "1": [[540, 780]], ... } - used for capacity
+  schedule  Json     @default("{}")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appointments Appointment[]
+  transactions Transaction[]
+
+  @@index([clinicId])
+}
+
+model Service {
+  id                 String   @id @default(cuid())
+  clinicId           String
+  clinic             Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name               String
+  category           String
+  price              Decimal  @db.Decimal(14, 2)
+  directCost         Decimal? @db.Decimal(14, 2)
+  durationMin        Int      @default(20)
+  followUpDays       Int? // clinic-configured, clinically appropriate interval; null = no routine follow-up
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  appointments Appointment[]
+  transactions Transaction[]
+  enquiries    Enquiry[]
+
+  @@unique([clinicId, name])
+}
+
+model Channel {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name      String
+  kind      String   @default("other") // google_search, google_maps, website, instagram, facebook, referral, walk_in, existing, online_ads, offline_ads, other
+  createdAt DateTime @default(now())
+
+  enquiries       Enquiry[]
+  patients        Patient[]
+  marketingSpends MarketingSpend[]
+  transactions    Transaction[]
+
+  @@unique([clinicId, name])
+}
+
+// Business identifier only - no names, contact details or clinical data in the MVP.
+model Patient {
+  id           String   @id @default(cuid())
+  clinicId     String
+  clinic       Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  code         String // e.g. P-00042 (synthetic in demo)
+  channelId    String?
+  channel      Channel? @relation(fields: [channelId], references: [id])
+  firstVisitAt DateTime?
+  createdAt    DateTime @default(now())
+
+  appointments Appointment[]
+  transactions Transaction[]
+  enquiries    Enquiry[]
+
+  @@unique([clinicId, code])
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  clinicId    String
+  clinic      Clinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  branchId    String?
+  branch      Branch?       @relation(fields: [branchId], references: [id])
+  channelId   String?
+  channel     Channel?      @relation(fields: [channelId], references: [id])
+  serviceId   String?
+  service     Service?      @relation(fields: [serviceId], references: [id])
+  patientId   String?
+  patient     Patient?      @relation(fields: [patientId], references: [id])
+  receivedAt  DateTime
+  contactedAt DateTime?
+  bookedAt    DateTime?
+  status      EnquiryStatus @default(NEW)
+  lostReason  String?
+  externalRef String? // for duplicate prevention on import
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([clinicId, receivedAt])
+  @@unique([clinicId, externalRef])
+}
+
+model Appointment {
+  id           String            @id @default(cuid())
+  clinicId     String
+  clinic       Clinic            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  branchId     String?
+  branch       Branch?           @relation(fields: [branchId], references: [id])
+  doctorId     String?
+  doctor       Doctor?           @relation(fields: [doctorId], references: [id])
+  serviceId    String?
+  service      Service?          @relation(fields: [serviceId], references: [id])
+  patientId    String?
+  patient      Patient?          @relation(fields: [patientId], references: [id])
+  scheduledAt  DateTime
+  durationMin  Int               @default(20)
+  status       AppointmentStatus @default(BOOKED)
+  wasConfirmed Boolean           @default(false)
+  isNewPatient Boolean           @default(false)
+  serviceAccepted Boolean? // patient chose to proceed with a recommended service (null = not applicable)
+  externalRef  String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  transactions Transaction[]
+
+  @@index([clinicId, scheduledAt])
+  @@unique([clinicId, externalRef])
+}
+
+model Transaction {
+  id            String       @id @default(cuid())
+  clinicId      String
+  clinic        Clinic       @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  branchId      String?
+  branch        Branch?      @relation(fields: [branchId], references: [id])
+  appointmentId String?
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id])
+  patientId     String?
+  patient       Patient?     @relation(fields: [patientId], references: [id])
+  serviceId     String?
+  service       Service?     @relation(fields: [serviceId], references: [id])
+  doctorId      String?
+  doctor        Doctor?      @relation(fields: [doctorId], references: [id])
+  channelId     String?
+  channel       Channel?     @relation(fields: [channelId], references: [id])
+  date          DateTime
+  gross         Decimal      @db.Decimal(14, 2) // billed before discount
+  discount      Decimal      @default(0) @db.Decimal(14, 2)
+  tax           Decimal      @default(0) @db.Decimal(14, 2)
+  refund        Decimal      @default(0) @db.Decimal(14, 2)
+  paid          Decimal      @default(0) @db.Decimal(14, 2) // collected so far
+  isNewPatient  Boolean      @default(false)
+  externalRef   String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  deletedAt     DateTime?
+
+  @@index([clinicId, date])
+  @@unique([clinicId, externalRef])
+}
+
+model Expense {
+  id          String    @id @default(cuid())
+  clinicId    String
+  clinic      Clinic    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  branchId    String?
+  branch      Branch?   @relation(fields: [branchId], references: [id])
+  category    String // salaries, rent, equipment, consumables, utilities, marketing, software, maintenance, professional_fees, insurance, other
+  vendor      String?
+  date        DateTime
+  amount      Decimal   @db.Decimal(14, 2)
+  paidAmount  Decimal   @db.Decimal(14, 2)
+  isRecurring Boolean   @default(false)
+  isFixed     Boolean   @default(true)
+  externalRef String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([clinicId, date])
+  @@unique([clinicId, externalRef])
+}
+
+model MarketingSpend {
+  id         String   @id @default(cuid())
+  clinicId   String
+  clinic     Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  channelId  String
+  channel    Channel  @relation(fields: [channelId], references: [id])
+  campaign   String
+  periodStart DateTime
+  periodEnd  DateTime
+  amount     Decimal  @db.Decimal(14, 2)
+  source     String   @default("manual") // manual | import | demo | integration
+  createdAt  DateTime @default(now())
+
+  @@index([clinicId, periodStart])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  platform  String // google, practo, facebook, other
+  rating    Int
+  date      DateTime
+  text      String?
+  responded Boolean  @default(false)
+  source    String   @default("manual")
+  createdAt DateTime @default(now())
+
+  @@index([clinicId, date])
+}
+
+model Competitor {
+  id             String   @id @default(cuid())
+  clinicId       String
+  clinic         Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name           String
+  location       String?
+  specialty      String?
+  services       String?
+  website        String?
+  pricingNotes   String?
+  reviewRating   Decimal? @db.Decimal(3, 2)
+  reviewCount    Int?
+  positioning    String?
+  strengths      String?
+  weaknesses     String?
+  isIllustrative Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Goal {
+  id          String       @id @default(cuid())
+  clinicId    String
+  clinic      Clinic       @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  title       String
+  metric      String // collected_revenue | new_patients | enquiry_conversion | no_show_rate | utilisation
+  baseline    Decimal      @db.Decimal(14, 2)
+  target      Decimal      @db.Decimal(14, 2)
+  horizonDays Int          @default(30)
+  startDate   DateTime
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  tasks       GrowthTask[]
+}
+
+model GrowthTask {
+  id                String     @id @default(cuid())
+  clinicId          String
+  clinic            Clinic     @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  goalId            String?
+  goal              Goal?      @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  recommendationKey String?
+  title             String
+  owner             String?
+  dueDate           DateTime?
+  status            TaskStatus @default(TODO)
+  successMeasure    String?
+  result            String?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  @@index([clinicId])
+}
+
+// Recommendations are computed live from data; this table stores the user's response to them.
+model RecommendationState {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  key       String
+  status    String // dismissed | planned
+  createdAt DateTime @default(now())
+
+  @@unique([clinicId, key])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  clinicId  String
+  clinic    Clinic    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  key       String
+  severity  String // info | warning | critical
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([clinicId, key])
+}
+
+model DataImport {
+  id        String   @id @default(cuid())
+  clinicId  String
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  kind      String
+  fileName  String
+  rowCount  Int
+  imported  Int
+  skipped   Int
+  createdBy String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  clinicId  String?
+  clinic    Clinic?  @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  userId    String?
+  action    String
+  entity    String?
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([clinicId, createdAt])
+}
