@@ -29,7 +29,7 @@ export function Funnel({ steps }: { steps: { label: string; value: number; help?
             <div className="h-7 flex-1 rounded-md bg-slate-100">
               <div className="flex h-7 items-center rounded-md bg-brand-600 px-2 text-xs font-medium text-white num" style={{ width: `${Math.max(6, (s.value / top) * 100)}%` }}>{s.value}</div>
             </div>
-            <div className="w-16 text-right text-xs text-slate-500 num">{conv !== null ? `${conv}%` : ""}</div>
+            <div className="w-16 text-right text-xs text-slate-500 num" title={conv !== null && conv > 100 ? "More than the previous stage, usually because some records belong to visits or enquiries from an earlier period" : undefined}>{conv === null ? "" : conv > 100 ? "—" : `${conv}%`}</div>
           </li>
         );
       })}

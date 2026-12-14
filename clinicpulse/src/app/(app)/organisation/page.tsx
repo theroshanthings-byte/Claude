@@ -13,7 +13,7 @@ export default async function OrganisationPage() {
   return (
     <div>
       <PageHeader title="Organisation" subtitle={`${org.name} · ${org.clinics.length} clinic(s)`} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 2xl:grid-cols-2">
         <Card>
           <h2 className="font-semibold">Current plan: {org.plan.name}</h2>
           <ul className="mt-2 space-y-1 text-sm text-slate-600">

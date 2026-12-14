@@ -14,7 +14,7 @@ export default async function JourneyPage({ searchParams }: { searchParams: Sear
       <PageHeader title="Patient Journey" subtitle="From first enquiry to payment and follow-up. Each bar shows how many people reached that stage, and the % carried over from the stage before." actions={<PeriodPicker branches={ds.branches} />} />
       <Card>
         <h2 className="mb-1 font-semibold">Enquiry journey</h2>
-        <p className="mb-4 text-xs text-slate-500">Stages 1–3 follow enquiries received in the period. Appointment stages count appointments held in the period, so the numbers are not one single group of people.</p>
+        <p className="mb-4 text-xs text-slate-500">Stages 1–3 follow enquiries received in the period. The second chart counts appointments that were due in the period (past and not cancelled), how many were attended, and bills raised. These are not one single group of people: a bill can belong to a visit just before the period.</p>
         <Funnel steps={[
           { label: "Enquiry received", value: f.total },
           { label: "Contacted", value: f.contacted },
@@ -22,9 +22,8 @@ export default async function JourneyPage({ searchParams }: { searchParams: Sear
         ]} />
         <div className="mt-6" />
         <Funnel steps={[
-          { label: "Appointment confirmed", value: f.appointments.confirmed },
-          { label: "Attended (confirmed)", value: f.appointments.attended },
-          { label: "Consultation completed", value: a.completed },
+          { label: "Appointments due", value: Math.max(0, a.booked - a.cancelled - a.upcoming) },
+          { label: "Attended", value: a.completed },
           { label: "Bills raised", value: paid },
         ]} />
       </Card>
@@ -35,7 +34,7 @@ export default async function JourneyPage({ searchParams }: { searchParams: Sear
         <Stat label="Missed appointments" value={fmt.pct(a.missedRate)} unavailable={a.missedRate === null} />
       </div>
       <SectionTitle hint="Opportunities to follow up — not patients to pressure">Lost opportunities</SectionTitle>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 2xl:grid-cols-2">
         <Card>
           <Table head={["Where people dropped out", "Count"]} align={["left", "right"]} rows={[
             ["Enquired but never booked (lost)", f.lost],
