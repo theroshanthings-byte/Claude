@@ -95,7 +95,7 @@ export function buildSnapshot(ds: Dataset, period: Period, now = new Date()) {
     return {
       id: d.id, name: d.name, branchId: d.branchId,
       completed: st.completed, attendanceRate: st.attendanceRate, missedRate: st.missedRate, avgDurationMin: st.avgDurationMin,
-      revenue: r, utilisation: u.pct, availableHours: Math.round(u.available / 60), unusedHours: Math.max(0, Math.round((u.available - u.occupied) / 60)),
+      revenue: r, utilisation: u.pct, availableHours: Math.round(u.available / 60), unusedHours: u.pct === null ? null : Math.max(0, Math.round((u.available - u.occupied) / 60)),
       revenuePerHour: div(r, u.available / 60),
     };
   }).sort((a, b) => b.revenue.comparedTo(a.revenue));

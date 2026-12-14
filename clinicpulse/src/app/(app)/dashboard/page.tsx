@@ -74,7 +74,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
             <Link href={`/advisor${q}`} className="text-sm font-medium text-brand-700">All {recs.length} recommendations</Link>
           </div>
           {recs.length === 0 ? (
-            <p className="text-sm text-slate-500">No issues found in the available data for this period.</p>
+            <p className="text-sm text-slate-500">{ds.txns.length + ds.appts.length + ds.enqs.length === 0 ? <>Not enough data yet. <Link href="/import" className="text-brand-700 underline">Import</Link> or enter appointments, bills and enquiries to get recommendations.</> : "No issues found in the available data for this period."}</p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {recs.slice(0, 3).map((r) => (

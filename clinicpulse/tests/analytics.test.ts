@@ -146,6 +146,14 @@ describe("advisor and alerts on empty data", () => {
     expect(snap.cur.margin).toBeNull();
     expect(snap.cur.profit).toBeNull();
   });
+  it("a clinic with doctors' hours but no appointments gets no utilisation advice", () => {
+    const ds = empty();
+    ds.doctors = [{ id: "d1", name: "Dr. A", branchId: null, schedule: { "1": [[540, 1020]], "2": [[540, 1020]], "3": [[540, 1020]] } }];
+    const snap = buildSnapshot(ds, resolvePeriod("month", "Asia/Kolkata", now), now);
+    expect(snap.cur.util.pct).toBeNull();
+    expect(snap.weekdayUtil.every((w) => w.pct === null)).toBe(true);
+    expect(generateRecommendations(snap, { money: (v) => String(v) })).toEqual([]);
+  });
   it("priority follows impact share of revenue", () => {
     expect(priorityFromImpact(new Decimal(10000), new Decimal(100000))).toBe("CRITICAL");
     expect(priorityFromImpact(new Decimal(5000), new Decimal(100000))).toBe("HIGH");

@@ -244,30 +244,38 @@ export function availableMinutes(schedule: WeeklySchedule, range: Range, tz: str
  * Occupied minutes = duration of COMPLETED appointments (time actually used with patients).
  * Available minutes come from each doctor's configured working hours (past part of the range only).
  */
+/** True when any appointment (any status) was recorded in the elapsed part of the range. Without records, utilisation is unknown, not 0%. */
+export function hasAppointmentRecords(appts: ApptRow[], range: Range, now = new Date()) {
+  return appts.some((a) => inRange(a.scheduledAt, range) && a.scheduledAt < now);
+}
+
 export function utilisation(appts: ApptRow[], doctors: DoctorRow[], range: Range, tz: string, now = new Date(), filter?: (d: DoctorRow) => boolean) {
+  const known = hasAppointmentRecords(appts, range, now);
   const docs = filter ? doctors.filter(filter) : doctors;
   const ids = new Set(docs.map((d) => d.id));
   const available = docs.reduce((acc, d) => acc + availableMinutes(d.schedule, range, tz, now), 0);
   const occupied = appts
     .filter((a) => a.status === "COMPLETED" && a.doctorId && ids.has(a.doctorId) && inRange(a.scheduledAt, range) && a.scheduledAt < now)
     .reduce((acc, a) => acc + a.durationMin, 0);
-  return { available, occupied, pct: pct(occupied, available) };
+  return { available, occupied, pct: known ? pct(occupied, available) : null };
 }
 
 /** Utilisation by weekday (0=Sun) across all doctors. */
 export function utilisationByWeekday(appts: ApptRow[], doctors: DoctorRow[], range: Range, tz: string, now = new Date()) {
   const out: { weekday: number; available: number; occupied: number; pct: number | null }[] = [];
+  const known = hasAppointmentRecords(appts, range, now);
   for (let wd = 0; wd < 7; wd++) {
     let available = 0;
     const end = new Date(Math.min(range.end.getTime(), now.getTime()));
     for (let t = range.start.getTime() + 12 * 3600000; t - 12 * 3600000 < end.getTime(); t += 86400000) {
       if (zonedParts(new Date(t), tz).weekday !== wd) continue;
-      for (const d of doctors) for (const [s, e] of d.schedule[String(wd)] ?? []) available += e - s;
+      const cutoff = (end.getTime() - (t - 12 * 3600000)) / 60000; // partially elapsed day
+      for (const d of doctors) for (const [s, e] of d.schedule[String(wd)] ?? []) available += Math.max(0, Math.min(e, cutoff) - s);
     }
     const occupied = appts
       .filter((a) => a.status === "COMPLETED" && inRange(a.scheduledAt, range) && a.scheduledAt < now && zonedParts(a.scheduledAt, tz).weekday === wd)
       .reduce((acc, a) => acc + a.durationMin, 0);
-    out.push({ weekday: wd, available, occupied, pct: pct(occupied, available) });
+    out.push({ weekday: wd, available, occupied, pct: known ? pct(occupied, available) : null });
   }
   return out;
 }

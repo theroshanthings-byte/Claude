@@ -39,7 +39,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
       <SectionTitle>Doctors with unused time</SectionTitle>
       <Card>
         <Table head={["Doctor", "Time used", "Available hours", "Unused hours"]} align={["left", "right", "right", "right"]}
-          rows={[...s.doctors].sort((x, y) => (x.utilisation ?? 0) - (y.utilisation ?? 0)).map((d) => [d.name, fmt.pct(d.utilisation), d.availableHours, d.unusedHours])} />
+          rows={[...s.doctors].sort((x, y) => (x.utilisation ?? 0) - (y.utilisation ?? 0)).map((d) => [d.name, fmt.pct(d.utilisation), d.availableHours, d.unusedHours ?? "—"])} />
       </Card>
       <SectionTitle hint="Next appointments not yet completed">Update appointment status</SectionTitle>
       <Card>

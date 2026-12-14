@@ -12,7 +12,7 @@ export default async function DoctorsPage({ searchParams }: { searchParams: Sear
       <Card>
         <Table head={["Doctor", "Branch", "Completed", "Attendance", "Missed", "Avg length", "Time used", "Unused hours", "Attributed revenue", "Revenue per available hour"]}
           align={["left", "left", "right", "right", "right", "right", "right", "right", "right", "right"]}
-          rows={s.doctors.map((d) => [d.name, d.branchId ? branch.get(d.branchId) ?? "—" : "—", d.completed, fmt.pct(d.attendanceRate), fmt.pct(d.missedRate), d.avgDurationMin ? `${d.avgDurationMin} min` : "—", fmt.pct(d.utilisation), d.unusedHours, fmt.money(d.revenue), d.revenuePerHour ? fmt.money(d.revenuePerHour) : "—"])} />
+          rows={s.doctors.map((d) => [d.name, d.branchId ? branch.get(d.branchId) ?? "—" : "—", d.completed, fmt.pct(d.attendanceRate), fmt.pct(d.missedRate), d.avgDurationMin ? `${d.avgDurationMin} min` : "—", fmt.pct(d.utilisation), d.unusedHours ?? "—", fmt.money(d.revenue), d.revenuePerHour ? fmt.money(d.revenuePerHour) : "—"])} />
       </Card>
       <Card className="mt-4 text-sm text-slate-600">
         <h2 className="mb-1 font-semibold text-slate-900">Front desk & admin metrics</h2>
