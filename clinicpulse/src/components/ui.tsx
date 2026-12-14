@@ -155,3 +155,24 @@ export function Progress({ value }: { value: number }) {
     </div>
   );
 }
+
+export function Select({ name, options, empty, defaultValue, required }: { name: string; options: { id: string; name: string }[]; empty?: string; defaultValue?: string; required?: boolean }) {
+  return (
+    <select name={name} defaultValue={defaultValue} required={required} className={inputCls}>
+      {empty !== undefined && <option value="">{empty}</option>}
+      {options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+    </select>
+  );
+}
+
+export function FormCard({ title, action, children, submit = "Save" }: { title: string; action: (f: FormData) => Promise<void>; children: React.ReactNode; submit?: string }) {
+  return (
+    <Card>
+      <h2 className="mb-3 font-semibold">{title}</h2>
+      <form action={action} className="grid gap-3 sm:grid-cols-2">
+        {children}
+        <div className="sm:col-span-2"><button className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800">{submit}</button></div>
+      </form>
+    </Card>
+  );
+}
