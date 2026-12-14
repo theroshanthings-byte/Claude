@@ -23,7 +23,8 @@ Implemented in `src/lib/analytics/` (pure functions, tested in `tests/analytics.
 ## Expenses and profit
 | Metric | Formula |
 |---|---|
-| Total / fixed / variable | sum of expense amounts in the period, split by the "fixed" flag (soft-deleted rows excluded) |
+| Total / fixed / variable | expense amounts in the period, split by the "fixed" flag (soft-deleted rows excluded). **Recurring monthly fixed costs** (rent, salaries…) are spread evenly over the month starting on their posting date, so a part-month view carries only its share |
+| Paid / unpaid | actual amounts posted in the period (cash view, not spread) |
 | Unpaid to suppliers | amount − paid amount |
 | Operating profit | recognised revenue − total expenses (shown only when both exist) |
 | Operating margin | operating profit ÷ recognised revenue × 100 |
@@ -75,4 +76,4 @@ Expected = average of the last (up to) 3 full months × (1 + month-on-month tren
 Evaluated on the last 30 days against clinic thresholds (Settings): missed-appointment rate, utilisation, collection rate, revenue drop, loss-making month, unanswered reviews, new low ratings, follow-ups due. Shown in-app only; nothing is sent to patients or staff.
 
 ## Demo data
-Deterministic (seeded) and synthetic: 4 doctors, 2 branches, 8 services, 10 channels, 300 patient codes, 500 appointments, 150 enquiries, one bill per completed appointment (~400, rather than a fixed 100, so revenue and appointments agree), 6 campaigns, ~57 expenses, 42 reviews, 10 illustrative competitors. Fixed costs are posted on the 1st of each month, so "This month" can show a loss early in a month.
+Deterministic (seeded) and synthetic: 4 doctors, 2 branches, 8 services, 10 channels, 300 patient codes, 500 appointments, 150 enquiries, one bill per completed appointment (~400, rather than a fixed 100, so revenue and appointments agree), 6 campaigns, ~57 expenses, 42 reviews, 10 illustrative competitors.

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bell } from "lucide-react";
 import { Sidebar, MobileNav, Brand } from "@/components/nav";
+import { can } from "@/lib/rbac";
 import { loadContext } from "@/lib/page";
 import { prisma } from "@/lib/db";
 import { logoutAction, switchClinicAction } from "@/app/actions";
@@ -10,6 +11,12 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { auth, clinic } = await loadContext();
+  const hidden = [
+    ...(can(auth.role, "view:financials") ? [] : ["/revenue", "/expenses", "/financial-health", "/reports"]),
+    ...(can(auth.role, "import:data") ? [] : ["/import"]),
+    ...(can(auth.role, "manage:users") ? [] : ["/users"]),
+    ...(can(auth.role, "manage:settings") ? [] : ["/settings"]),
+  ];
   const [clinics, unread] = await Promise.all([
     prisma.clinic.findMany({ where: { organisationId: auth.organisationId, deletedAt: null }, select: { id: true, name: true, isDemo: true }, orderBy: { createdAt: "asc" } }),
     prisma.notification.count({ where: { clinicId: clinic.id, readAt: null } }),
@@ -17,10 +24,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <RegisterSW />
-      <Sidebar />
+      <Sidebar hidden={hidden} />
       <div className="lg:pl-60">
         <header className="no-print sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-2.5 backdrop-blur pt-[max(0.625rem,env(safe-area-inset-top))]">
-          <MobileNav />
+          <MobileNav hidden={hidden} />
           <div className="lg:hidden"><Brand /></div>
           <form action={switchClinicAction} className="hidden items-center gap-2 sm:flex">
             <select name="clinicId" defaultValue={clinic.id} aria-label="Clinic" className="max-w-[260px] truncate rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm font-medium">

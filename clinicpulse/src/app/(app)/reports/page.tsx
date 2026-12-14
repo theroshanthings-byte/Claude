@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { REPORTS } from "@/lib/reports";
 import { Card, PageHeader } from "@/components/ui";
+import { loadContext } from "@/lib/page";
 
-export default function ReportsPage() {
+export default async function ReportsPage() {
+  await loadContext("view:financials");
   return (
     <div>
       <PageHeader title="Reports" subtitle="Plain-English reports you can print, save as PDF or download as CSV." />

@@ -8,7 +8,7 @@ import { PrintButton } from "@/components/print-button";
 export default async function ReportPage({ params, searchParams }: { params: Promise<{ key: string }>; searchParams: SearchParams }) {
   const { key } = await params;
   const sp = await searchParams;
-  const { snap, recs, health, fmt, clinic, ds, period } = await loadPage(sp);
+  const { snap, recs, health, fmt, clinic, ds, period } = await loadPage(sp, "view:financials");
   const report = buildReport(key, snap, recs, health.current, fmt);
   if (!report) notFound();
   const csvHref = `/api/export/${key}?period=${period.key}${sp.from ? `&from=${sp.from}&to=${sp.to}` : ""}${sp.branch ? `&branch=${sp.branch}` : ""}`;

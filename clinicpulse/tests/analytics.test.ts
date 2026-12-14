@@ -71,9 +71,18 @@ describe("growth, margin, break-even", () => {
     expect(breakEvenRevenue(new Decimal(1), new Decimal(100), new Decimal(100))).toBeNull();
     expect(breakEvenRevenue(new Decimal(1), new Decimal(0), new Decimal(0))).toBeNull();
   });
+  it("spreads recurring fixed costs over their month", () => {
+    const rent = { id: "r", date: new Date("2026-11-01T00:00:00Z"), amount: 30000, paidAmount: 30000, category: "rent", isFixed: true, isRecurring: true, branchId: null };
+    const half = { start: new Date("2026-11-01T00:00:00Z"), end: new Date("2026-11-16T00:00:00Z") };
+    const e = expenseSummary([rent], half);
+    expect(e.total.toString()).toBe("15000");
+    expect(e.paid.toString()).toBe("30000"); // cash view keeps the actual payment
+    expect(expenseSummary([rent], nov).total.toString()).toBe("30000");
+    expect(expenseSummary([{ ...rent, isRecurring: false }], half).total.toString()).toBe("30000");
+  });
   it("expense summary splits fixed and variable", () => {
     const e = expenseSummary([
-      { id: "1", date: new Date("2026-11-02"), amount: 100, paidAmount: 100, category: "rent", isFixed: true, isRecurring: true, branchId: null },
+      { id: "1", date: new Date("2026-11-02"), amount: 100, paidAmount: 100, category: "rent", isFixed: true, isRecurring: false, branchId: null },
       { id: "2", date: new Date("2026-11-03"), amount: 50, paidAmount: 20, category: "consumables", isFixed: false, isRecurring: false, branchId: null },
     ], nov);
     expect(e.total.toString()).toBe("150");

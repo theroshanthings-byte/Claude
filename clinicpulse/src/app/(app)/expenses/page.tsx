@@ -15,7 +15,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Sea
   const edit = can(auth.role, "edit:data");
   return (
     <div>
-      <PageHeader title="Expenses" subtitle="Where your money goes. Fixed costs stay the same whether you see 10 patients or 100; variable costs rise with activity." actions={<PeriodPicker branches={ds.branches} />} />
+      <PageHeader title="Expenses" subtitle="Where your money goes. Fixed costs stay the same whether you see 10 patients or 100; variable costs rise with activity. Recurring monthly fixed costs (rent, salaries) are spread evenly across their month in the totals; the records below show what was actually billed." actions={<PeriodPicker branches={ds.branches} />} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Total expenses" value={fmt.money(e.total)} delta={s.expenseGrowth} goodWhenUp={false} unavailable={e.count === 0} />
         <Stat label="Fixed costs" value={fmt.money(e.fixed)} />

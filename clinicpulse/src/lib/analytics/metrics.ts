@@ -95,19 +95,37 @@ export function growthPct(current: Decimal | number, previous: Decimal | number)
 
 // ---------- Expenses & profit ----------
 
+/**
+ * Share of an expense that belongs to a range (accrual view).
+ * Recurring monthly FIXED costs (rent, salaries, subscriptions) are spread evenly over the month that
+ * starts on their posting date, so part-month periods are not distorted by costs posted on the 1st.
+ * Everything else counts in full on its date.
+ */
+export function allocatedExpense(e: ExpenseRow, range: Range): Decimal {
+  if (!(e.isFixed && e.isRecurring)) return inRange(e.date, range) ? D(e.amount) : new Decimal(0);
+  const mid = new Date(e.date.getTime() + 12 * 3600000);
+  const days = new Date(Date.UTC(mid.getUTCFullYear(), mid.getUTCMonth() + 1, 0)).getUTCDate();
+  const start = e.date.getTime();
+  const end = start + days * 86400000;
+  const overlap = Math.min(end, range.end.getTime()) - Math.max(start, range.start.getTime());
+  if (overlap <= 0) return new Decimal(0);
+  return D(e.amount).times(overlap).div(end - start).toDecimalPlaces(2);
+}
+
 export function expenseSummary(expenses: ExpenseRow[], range: Range) {
-  const rows = expenses.filter((e) => inRange(e.date, range));
+  const posted = expenses.filter((e) => inRange(e.date, range)); // cash view: what was billed/paid in the range
+  const alloc = expenses.map((e) => ({ e, a: allocatedExpense(e, range) })).filter((x) => !x.a.isZero());
   const byCategory = new Map<string, Decimal>();
-  for (const e of rows) byCategory.set(e.category, (byCategory.get(e.category) ?? new Decimal(0)).plus(D(e.amount)));
+  for (const { e, a } of alloc) byCategory.set(e.category, (byCategory.get(e.category) ?? new Decimal(0)).plus(a));
   return {
-    total: sum(rows.map((e) => e.amount)),
-    paid: sum(rows.map((e) => e.paidAmount)),
-    unpaid: sum(rows.map((e) => Decimal.max(0, D(e.amount).minus(D(e.paidAmount))))),
-    fixed: sum(rows.filter((e) => e.isFixed).map((e) => e.amount)),
-    variable: sum(rows.filter((e) => !e.isFixed).map((e) => e.amount)),
-    recurring: sum(rows.filter((e) => e.isRecurring).map((e) => e.amount)),
+    total: sum(alloc.map((x) => x.a)),
+    paid: sum(posted.map((e) => e.paidAmount)),
+    unpaid: sum(posted.map((e) => Decimal.max(0, D(e.amount).minus(D(e.paidAmount))))),
+    fixed: sum(alloc.filter((x) => x.e.isFixed).map((x) => x.a)),
+    variable: sum(alloc.filter((x) => !x.e.isFixed).map((x) => x.a)),
+    recurring: sum(alloc.filter((x) => x.e.isRecurring).map((x) => x.a)),
     byCategory,
-    count: rows.length,
+    count: alloc.length,
   };
 }
 
