@@ -1,3 +1,5 @@
+import { prisma } from "@/lib/db";
+import { syncAlerts } from "@/lib/alerts";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { loadPage, qs, type SearchParams } from "@/lib/page";
@@ -11,7 +13,8 @@ import { topFactors } from "@/lib/analytics/health";
 
 export default async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { clinic, ds, snap: s, fmt, recs, health } = await loadPage(sp);
+  const { clinic, ds, snap: s, fmt, recs, health, branchId } = await loadPage(sp);
+  if (!branchId) await syncAlerts(prisma, ds).catch(() => 0); // keep the bell count current; never block the dashboard
   const cur = s.cur;
   const months = lastNMonths(new Date(), clinic.timezone, 6);
   const series = monthlySeries(ds.txns, ds.expenses, clinic.timezone, months).map((m) => ({
@@ -34,6 +37,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
 
   return (
     <div>
+      {sp.denied && <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">You don&apos;t have access to that page. Ask your clinic owner or admin if you need it.</div>}
       <PageHeader
         title={`Good to see you. Here's ${clinic.name} at a glance.`}
         subtitle={`${s.period.label} compared with the previous equivalent period. Revenue figures use the ${basisLabel} basis and exclude tax.`}

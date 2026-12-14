@@ -9,7 +9,7 @@ import { can } from "@/lib/rbac";
 
 export default async function ExpensesPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { snap: s, fmt, ds, clinic, auth, period } = await loadPage(sp);
+  const { snap: s, fmt, ds, clinic, auth, period } = await loadPage(sp, "view:financials");
   const e = s.cur.exp;
   const rows = await prisma.expense.findMany({ where: { clinicId: clinic.id, deletedAt: null, date: { gte: period.current.start, lt: period.current.end } }, orderBy: { date: "desc" }, take: 100 });
   const edit = can(auth.role, "edit:data");

@@ -329,11 +329,13 @@ export async function seedDemoClinic(db: PrismaClient, organisationId: string, n
   await db.expense.createMany({ data: exp });
 
   // ---- reviews ----
-  const reviewTexts = ["Quick appointment and clear explanation.", "Waited longer than expected.", "Friendly front desk.", "Clean clinic, easy parking.", "Good experience overall.", "Billing was confusing."];
+  const goodTexts = ["Quick appointment and clear explanation.", "Friendly front desk.", "Clean clinic, easy parking.", "Good experience overall."];
+  const midTexts = ["Good doctor, but waited longer than expected.", "Fine visit, parking was difficult."];
+  const badTexts = ["Waited longer than expected.", "Billing was confusing."];
   const reviews = Array.from({ length: 42 }, () => {
     const off = pickPastOffset(-HISTORY, -1);
     const rating = weighted<number>([[5, 50], [4, 30], [3, 12], [2, 5], [1, 3]]);
-    return { clinicId, platform: weighted<string>([["google", 70], ["practo", 20], ["facebook", 10]]), rating, date: dayStart(off), text: pick(reviewTexts), responded: r() < 0.42, source: "demo" };
+    return { clinicId, platform: weighted<string>([["google", 70], ["practo", 20], ["facebook", 10]]), rating, date: dayStart(off), text: pick(rating >= 4 ? goodTexts : rating === 3 ? midTexts : badTexts), responded: r() < 0.42, source: "demo" };
   });
   await db.review.createMany({ data: reviews });
 

@@ -7,7 +7,7 @@ import { lastNMonths, monthlySeries } from "@/lib/analytics/metrics";
 
 export default async function FinancialHealthPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { snap: s, fmt, ds, clinic } = await loadPage(sp);
+  const { snap: s, fmt, ds, clinic } = await loadPage(sp, "view:financials");
   const c = s.cur;
   const cashIn = c.rev.collected;
   const cashOut = c.exp.paid;

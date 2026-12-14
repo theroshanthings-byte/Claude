@@ -2,7 +2,8 @@ import "server-only";
 import { cache } from "react";
 import Decimal from "decimal.js";
 import { prisma } from "./db";
-import { getClinicContext } from "./tenant";
+import { redirect } from "next/navigation";
+import { getClinicContext, ForbiddenError } from "./tenant";
 import { loadDataset, filterBranch } from "./dataset";
 import { buildSnapshot } from "./analytics/snapshot";
 import { resolvePeriod, type PeriodKey } from "./periods";
@@ -16,7 +17,11 @@ export type SearchParams = Promise<Record<string, string | string[] | undefined>
 
 const PERIODS: PeriodKey[] = ["today", "week", "month", "last_month", "quarter", "year", "custom"];
 
-export const loadContext = cache(async (perm: Permission = "view:dashboard") => getClinicContext(perm));
+/** Page-level context: a missing permission sends the user to the dashboard with a notice instead of an error page. */
+export const loadContext = cache(async (perm: Permission = "view:dashboard") => {
+  try { return await getClinicContext(perm); }
+  catch (e) { if (e instanceof ForbiddenError) redirect("/dashboard?denied=1"); throw e; }
+});
 
 /** Everything an analytics page needs, computed once per request. */
 export async function loadPage(sp: Awaited<SearchParams>, perm: Permission = "view:dashboard") {

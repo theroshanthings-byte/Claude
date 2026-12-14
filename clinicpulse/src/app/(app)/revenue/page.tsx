@@ -12,7 +12,7 @@ import { can } from "@/lib/rbac";
 
 export default async function RevenuePage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { snap: s, fmt, ds, clinic, auth, period } = await loadPage(sp);
+  const { snap: s, fmt, ds, clinic, auth, period } = await loadPage(sp, "view:financials");
   const r = s.cur.rev;
   const months = lastNMonths(new Date(), clinic.timezone, 4).slice(0, 3); // last 3 FULL months
   const series = monthlySeries(ds.txns, ds.expenses, clinic.timezone, months);
