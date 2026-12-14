@@ -214,7 +214,9 @@ export function availableMinutes(schedule: WeeklySchedule, range: Range, tz: str
     const day = new Date(t);
     if (day.getTime() - 12 * 3600000 >= end.getTime()) break;
     const wd = zonedParts(day, tz).weekday;
-    for (const [s, e] of schedule[String(wd)] ?? []) total += Math.max(0, e - s);
+    // Only count working time that has already passed on a partially elapsed day.
+    const cutoff = (end.getTime() - (day.getTime() - 12 * 3600000)) / 60000;
+    for (const [s, e] of schedule[String(wd)] ?? []) total += Math.max(0, Math.min(e, cutoff) - s);
   }
   return total;
 }
