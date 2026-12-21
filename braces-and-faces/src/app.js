@@ -103,7 +103,7 @@
     var ts = sc.querySelectorAll('.tick');
     var calc = function () {
       var on = [], n = 0;
-      ts.forEach(function (t) { if (t.getAttribute('aria-pressed') === 'true') { n++; on.push(t.textContent.trim()); } });
+      ts.forEach(function (t) { if (t.getAttribute('aria-pressed') === 'true') { n++; on.push(t.lastChild.textContent.trim()); } });
       document.getElementById('sc-n').textContent = n;
       document.getElementById('sc-v').textContent = n >= 3 ? 'A full mouth plan is likely the right path. Let Dr. Gowtham map it out.' : n === 0 ? 'Tick anything that applies to you.' : 'A focused treatment may be enough. A consultation will confirm.';
       document.getElementById('sc-wa').href = wa('Hi, I did the full mouth self-check on your website (' + n + '/6): ' + on.join(', ') + '. Can I book a consultation?');
