@@ -122,6 +122,8 @@ def build_home():
   </div>
 </section>
 
+{physician_section()}
+
 <section class="sec" id="specialities" style="padding-top:clamp(2rem,4vw,3rem)">
   <div class="wrap">
     <div class="sec-head split">
@@ -166,8 +168,6 @@ def build_home():
     </div>
   </div>
 </section>
-
-{physician_section()}
 
 <section class="sec dark">
   <div class="wrap">

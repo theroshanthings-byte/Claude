@@ -53,6 +53,8 @@ ICONS = {
     "grid": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
     "chat": '<path d="M4 5h16v11H9l-5 4z"/>',
     "plus": '<path d="M12 5v14M5 12h14"/>',
+    "drop": '<path d="M12 3s-6 6.8-6 11a6 6 0 0 0 12 0c0-4.2-6-11-6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+    "steth": '<path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/>',
 }
 
 
@@ -81,7 +83,7 @@ TX_OPTIONS = [
     "Dental check-up / consultation", "Tooth pain / emergency", "Root canal treatment", "Dental implants",
     "Clear aligners / Invisalign", "Braces", "Smile designing / veneers", "Full mouth rehabilitation",
     "Crowns & bridges", "Dentures", "Teeth cleaning / scaling", "Teeth whitening", "Tooth / wisdom tooth removal",
-    "Kids dentistry", "Something else",
+    "Kids dentistry", "Diabetes / general physician consultation", "Something else",
 ]
 
 
@@ -102,7 +104,7 @@ def head(title, desc, canonical, extra_ld=None, og_img=DOCTOR_IMG):
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "22:00"},
         ],
         "hasMap": MAPS,
-        "employee": [{"@type": "Person", "name": "Dr. Hemalathaa", "jobTitle": "Lead Dentist"}, {"@type": "Person", "name": "Dr. J. Sakthi Murugan", "jobTitle": "Physician", "hasCredential": ["MD Physician (UKR)", "CPCDM", "PGDOM", "PGDCC", "CPE"]}],
+        "employee": [{"@type": "Person", "name": "Dr. Hemalathaa", "jobTitle": "Lead Dentist"}, {"@type": "Person", "name": "Dr. J. Sakthi Murugan", "jobTitle": "Physician – Diabetes & General Medicine", "hasCredential": ["MD Physician (UKR)", "CPCDM", "PGDOM", "PGDCC", "CPE"]}],
     }]
     if extra_ld:
         ld.extend(extra_ld)
