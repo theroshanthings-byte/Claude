@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import Head from "./Head.astro"; import Icon from "./Icon.astro";
+import { C } from "../data/clinic"; import { SERVICES, GROUPS } from "../data/services"; import { ART } from "../lib/art";
+const { book = "/book", ground = "wall", ...head } = Astro.props;
+const here = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const cur = (p: string) => here === p ? { "aria-current": "page" as const } : {};
+const inServices = here === "/services" || SERVICES.some(s => "/" + s.slug === here);
+const NAV = [["Before and after", "/before-after"], ["Dr. Abhishek", "/dr-abhishek-john-samuel"], ["About", "/about"], ["Guides", "/guides"]];
+---
+<!doctype html>
+<html lang="en-IN">
+<head><Head {...head} /></head>
+<body class={"g-" + ground}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a class="logo" href="/" aria-label="Park-West Family Dentistry® home"><img src="/img/logo.webp" alt="" width="520" height="130" /></a>
+    <nav class="nav" aria-label="Main">
+      <div class="mega-wrap" data-mega>
+        <a class:list={["nav-a", { on: inServices }]} href="/services" {...cur("/services")}>Services</a><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega" aria-label="Show all services"><Icon n="down" s={18} /></button>
+        <div class="mega" id="mega">
+          <div class="mega-in">
+            <div class="mega-cols">
+              {GROUPS.map(g => <div><p class="mega-h">{g}</p><ul>{SERVICES.filter(s => s.group === g).map(s => <li><a href={"/" + s.slug} data-art={s.slug} {...cur("/" + s.slug)}>{s.name}</a></li>)}</ul></div>)}
+            </div>
+            <div class="mega-side"><div class="mega-art" data-mega-art set:html={ART.align()} /><p data-mega-txt>Point at a service to see what it does.</p><a class="lnk" href="/services">See all {SERVICES.length} services <Icon n="arrow" s={18} /></a></div>
+          </div>
+        </div>
+      </div>
+      {NAV.map(([t, h]) => <a class="nav-a" href={h} {...cur(h)}>{t}</a>)}
+    </nav>
+    <div class="hd-r"><a class="tel" href={"tel:" + C.tel}><Icon n="phone" s={18} /><span>{C.phone}</span></a><a class="btn sm" href={book}>Book</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
+  </div>
+  <span class="prog" aria-hidden="true"></span>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Mobile">
+    <details open><summary>Services <Icon n="down" /></summary>
+      {GROUPS.map(g => <><p class="mega-h">{g}</p><ul>{SERVICES.filter(s => s.group === g).map(s => <li><a href={"/" + s.slug} {...cur("/" + s.slug)}>{s.name}</a></li>)}</ul></>)}
+      <a class="lnk" href="/services">See all services <Icon n="arrow" s={18} /></a>
+    </details>
+    {[...NAV, ["Your first visit", "/first-visit"], ["Tooth pain and emergencies", "/dental-emergency"], ["Questions", "/faq"], ["Contact and booking", "/book"]].map(([t, h]) => <a class="dr-a" href={h} {...cur(h)}>{t}</a>)}
+  </nav>
+</div>
+<main id="main"><slot /></main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div><img src="/img/logo-full-dark.webp" alt="Park-West Family Dentistry®, smile.empowered" width="420" height="420" loading="lazy" class="ft-logo" /></div>
+      <div><p class="ft-h">Visit</p><address>{C.street},<br />{C.area}, {C.city},<br />{C.state} {C.pin}</address><a href={C.map} target="_blank" rel="noopener">Get directions</a></div>
+      <div><p class="ft-h">Hours</p><p>{C.days}<br />{C.hours.map(h => <>{h[1]}<br /></>)}{C.closed}</p><p class="dim">Please call before you travel.</p></div>
+      <div><p class="ft-h">Contact</p><a href={"tel:" + C.tel}>{C.phone}</a><a href={C.wa}>WhatsApp</a><a href={"mailto:" + C.email}>{C.email}</a><a href={C.ig} target="_blank" rel="noopener">Instagram</a><a href={C.fb} target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="ft-svc">
+      {GROUPS.map(g => <div><p class="ft-h">{g}</p>{SERVICES.filter(s => s.group === g).map(s => <a href={"/" + s.slug}>{s.name}</a>)}</div>)}
+      <div><p class="ft-h">Patients</p><a href="/first-visit">Your first visit</a><a href="/dental-emergency">Tooth pain and emergencies</a><a href="/faq">Questions</a><a href="/guides">Guides</a><a href="/before-after">Before and after</a><a href="/book">Book</a></div>
+    </div>
+    <div class="ft-end"><p>© {new Date().getFullYear()} Park-West Family Dentistry®. Information on this site is general and does not replace a consultation.</p><p class="legal"><a href="/terms">Terms and conditions</a><a href="/privacy">Privacy policy</a><a href="/medical-disclaimer">Medical disclaimer</a></p></div>
+  </div>
+</footer>
+<aside aria-label="WhatsApp"><a class="fab" href={C.wa} aria-label="WhatsApp Park-West"><Icon n="wa" s={30} /></a></aside>
+<nav class="bar" aria-label="Quick contact"><a href={"tel:" + C.tel}><Icon n="phone" s={18} />Call</a><a class="w" href={C.wa}><Icon n="wa" s={18} />WhatsApp</a><a class="b" href={book}>Book</a></nav>
+<template id="arts">{SERVICES.map(s => <div data-k={s.slug} data-t={s.short} set:html={ART[s.art]()} />)}</template>
+<script>import "../scripts/main";</script>
+</body></html>

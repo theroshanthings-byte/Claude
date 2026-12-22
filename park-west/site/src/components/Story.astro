@@ -1,0 +1,12 @@
+---
+import { jaw } from "../lib/art";
+const S = [["The gap", "When a tooth is lost, the bone that held it slowly shrinks."], ["The post", "A titanium post is placed in the bone, with the area numbed."], ["The wait", "Bone grows against the post. This often takes three to six months."], ["The connector", "A small connector is fixed to the top of the post."], ["The crown", "A crown matched to your other teeth completes it."]];
+---
+<section class="story" data-story aria-labelledby="story-h">
+  <div class="story-pin">
+    <div class="story-art" set:html={jaw({ mid: "story", view: "40 40 560 420", label: "Cutaway drawing of an implant being placed: a post in the bone, then a connector, then a crown" })} />
+    <div class="wrap story-in"><h2 id="story-h">How an implant goes <em class="ac lt">in</em></h2>
+      <ol>{S.map(([t, d], i) => <li class:list={{ on: i === 0 }}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <a class="lnk lt" href="/dental-implants">Read about dental implants</a></div>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+---
+const { h } = Astro.props; // [before, accent, after]
+---
+{h[0]} <em class="ac">{h[1]}</em>{/^[?.,]/.test(h[2]) ? h[2] : " " + h[2]}

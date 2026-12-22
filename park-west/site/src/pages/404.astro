@@ -1,0 +1,8 @@
+---
+import Page from "../components/Page.astro"; import { ART } from "../lib/art";
+Astro.response.status = 404;
+---
+<Page title="Page Not Found | Park-West Family Dentistry®" desc="This page does not exist." crumbs={[["Page not found", "/404"]]} h1={["There’s a", "gap", "here"]} lead="The page you wanted is missing. One of these should help." noindex cta={false}>
+  <div class="row" slot="act"><a class="btn" href="/">Go to the home page</a><a class="btn out" href="/services">See all services</a></div>
+  <div class="ph-v" slot="art" set:html={ART.denture(true)} /><div style="height:60px"></div>
+</Page>

@@ -1,0 +1,7 @@
+---
+import Page from "../components/Page.astro"; import Faq from "../components/Faq.astro"; import { FAQS } from "../data/guides";
+const schema = [{ "@type": "FAQPage", mainEntity: FAQS.flatMap(f => f[1]).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+---
+<Page title="Dental Questions Answered | Park-West Family Dentistry®" desc="Answers about booking, timings, fees, comfort, X-rays, pregnancy and daily care from Park-West Family Dentistry® in Saibaba Colony, Coimbatore." crumbs={[["Questions", "/faq"]]} h1={["Questions, answered", "plainly", ""]} lead="Each service page has its own questions too." schema={schema}>
+  <div class="sec"><div class="wrap">{FAQS.map(([t, items]) => <section class="two"><h2 class="rv">{t}</h2><Faq items={items} /></section>)}</div></div>
+</Page>

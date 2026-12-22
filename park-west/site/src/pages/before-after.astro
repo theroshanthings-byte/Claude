@@ -1,0 +1,9 @@
+---
+import Page from "../components/Page.astro"; import BA from "../components/BA.astro"; import Stages from "../components/Stages.astro"; import Story from "../components/Story.astro";
+const rows = [["Clear aligners", "Trays move crowded teeth into line in small steps, over months.", "/clear-aligners", ["aligners"]], ["Dental implants", "Switch between the mirror view and the view inside the bone.", "/dental-implants", ["implant-smile", "implant-inside"]], ["Teeth whitening", "Natural teeth get lighter. Crowns, fillings and veneers do not.", "/teeth-whitening", ["whitening"]], ["Ceramic veneers", "Thin covers rebuild chipped edges and hide stains that whitening cannot shift.", "/veneers", ["veneers"]]] as any[];
+---
+<Page title="Before and After: Aligners, Implants, Veneers | Park-West®" desc="Drag to compare before and after for clear aligners, dental implants, whitening and veneers. Drawn examples that explain what each treatment changes." crumbs={[["Before and after", "/before-after"]]} h1={["Drag to see what", "changes", ""]} lead="These are drawings that explain each treatment. They are not photographs of patients, and results differ from person to person.">
+  <div class="sec"><div class="wrap">{rows.map(([t, d, h, s]) => <section class="two"><div class="rv"><h2>{t}</h2><p class="lead" style="margin:14px 0">{d}</p><a class="lnk" href={h}>How it works</a></div><div class="rv"><BA scenes={s} /></div></section>)}
+    <section class="two"><div class="rv"><h2>Aligners, tray by tray</h2><p class="lead" style="margin-top:14px">Move through the whole series.</p></div><div class="rv"><Stages /></div></section></div></div>
+  <Story />
+</Page>

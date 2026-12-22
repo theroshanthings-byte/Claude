@@ -1,0 +1,9 @@
+---
+import { mouth } from "../lib/art";
+---
+<div class="stg" style="--p:1" data-stg>
+  <div class="stg-v" set:html={mouth({ crooked: "var", aligner: "var" })} />
+  <div class="stg-c"><label for="stg">Move through the trays</label><output for="stg" data-stg-o>Start</output>
+    <input id="stg" type="range" min="0" max="20" value="0" /><div class="stg-m" aria-hidden="true"><span>Start</span><span>Last tray</span></div></div>
+  <p class="note">Drawing for explanation. The number of trays and the movement depend on your teeth.</p>
+</div>

@@ -1,0 +1,12 @@
+---
+import Page from "../components/Page.astro"; import Icon from "../components/Icon.astro";
+const bring = ["Names and doses of any medicines you take", "Allergies, especially to medicines or latex", "Recent dental X-rays or reports", "Your denture, retainer or night guard, if you have one", "Your questions, written down"], ask = ["What happens if I wait?", "What are the other options?", "How many visits will it take?", "What does each step cost?", "What will I need to do afterwards?"];
+---
+<Page title="Your First Dental Visit: What to Expect | Park-West®" desc="What happens at a first visit to Park-West Family Dentistry® in Coimbatore, what to bring, what to ask and how to tell us if you are nervous." crumbs={[["Your first visit", "/first-visit"]]} h1={["Your first visit, without", "surprises", ""]} lead="A first visit is mostly talking and looking. Here is the order.">
+  <div class="sec"><div class="wrap">
+    <section class="two"><h2 class="rv">What happens</h2><ol class="tl"><li class="rv"><h3>We ask</h3><p>What brought you in, your health, medicines and past dental work.</p></li><li class="rv"><h3>We look</h3><p>Teeth, gums, bite and the soft tissue of your mouth.</p></li><li class="rv"><h3>Images, if needed</h3><p>X-rays are taken when they will change the advice. Tell us if you may be pregnant.</p></li><li class="rv"><h3>We explain</h3><p>You see what we found and hear your options, with the cost of each.</p></li><li class="rv"><h3>You choose</h3><p>Start, think about it or ask for another opinion.</p></li></ol></section>
+    <section class="two"><h2 class="rv">What to bring</h2><ul class="ticks rv">{bring.map(b => <li><Icon n="check" s={22} />{b}</li>)}</ul></section>
+    <section class="two"><h2 class="rv">Good questions to ask</h2><ul class="ticks rv">{ask.map(b => <li><Icon n="check" s={22} />{b}</li>)}</ul></section>
+    <section class="two"><h2 class="rv">If you’re nervous</h2><div class="prose rv"><p class="big">Tell us when you book. It changes how we plan the visit.</p><p>Agree on a hand signal that means stop. Ask to be told each step before it happens. Book a simple check first and leave treatment for another day.</p></div></section>
+  </div></div>
+</Page>

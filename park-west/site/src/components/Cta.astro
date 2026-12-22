@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro"; import { C } from "../data/clinic";
+const { book = "/book", wa = C.wa } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-in">
+    <div class="cta-t rv"><h2>Tell us what is bothering you. We’ll find a <em class="ac lt">time</em> to see you.</h2>
+      <p>Send a request, call, or message on WhatsApp. We confirm the time with you before you come.</p>
+      <div class="row"><a class="btn mint" href={book}>Book your consultation</a><a class="btn ghost" href={wa}><Icon n="wa" />WhatsApp us</a></div></div>
+    <img class="cta-doc" src="/img/doc3.webp" srcset="/img/doc3-s.webp 620w, /img/doc3.webp 1080w" sizes="(max-width:800px) 92vw, 640px" alt="Dr. Abhishek John Samuel speaking to the camera" width="1080" height="920" loading="lazy" data-par="0.05" />
+  </div>
+</section>

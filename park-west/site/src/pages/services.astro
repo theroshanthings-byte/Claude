@@ -1,0 +1,14 @@
+---
+import Base from "../components/Base.astro"; import Icon from "../components/Icon.astro"; import Crumb from "../components/Crumb.astro"; import Finder from "../components/Finder.astro"; import Cta from "../components/Cta.astro";
+import { SERVICES, GROUPS } from "../data/services"; import { ART } from "../lib/art";
+---
+<Base title="Dental Services in Coimbatore | Park-West Family Dentistry®" desc="All dental services at Park-West in Saibaba Colony, Coimbatore: implants, root canals, crowns, aligners, braces, whitening, veneers, gum care and kids’ dentistry." crumbs={[["Services", "/services"]]}>
+  <section class="ph"><div class="wrap ph-in one"><div class="ph-t"><Crumb items={[["Services", "/services"]]} /><h1>All dental <em class="ac">services</em></h1><p class="lead">Search by treatment or by what you feel, such as “bleeding” or “gap”.</p>
+    <div class="srch" role="search"><Icon n="search" s={22} /><input id="svc-q" type="search" placeholder="Search services" aria-label="Search services" /></div></div></div></section>
+  <div class="wrap" style="padding-bottom:var(--sec)">
+    <p id="svc-no" class="lead" hidden style="padding-top:48px">Nothing matches that. Try another word, or <a href="/book">ask us directly</a>.</p>
+    {GROUPS.map(g => <section class="grp" data-grp><h2>{g}</h2><div class="cards">{SERVICES.filter(s => s.group === g).map(s => <a class="card" href={"/" + s.slug} data-svc={[s.name, s.short, s.lead, s.proc, ...s.who].join(" ").toLowerCase()}><span class="v" set:html={ART[s.art]()} /><b>{s.name}</b><span>{s.short}</span></a>)}</div></section>)}
+  </div>
+  <section class="sec mist"><div class="wrap"><div class="head"><h2>Not sure what you <em class="ac">need?</em></h2><p class="lead">Start from the problem instead.</p></div><Finder /></div></section>
+  <Cta />
+</Base>

@@ -1,0 +1,7 @@
+---
+import Page from "./Page.astro";
+const { items, updated = "22 December 2026", ...p } = Astro.props;
+const id = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-");
+---
+<Page {...p} cta={false}><div class="sec"><div class="wrap two"><nav aria-label="On this page"><p class="note" style="margin:0 0 14px">Last updated {updated}</p><ul class="toc">{items.map(([t]: any) => <li><a href={"#" + id(t)}>{t}</a></li>)}</ul></nav>
+  <div class="prose legal-t">{items.map(([t, ps]: any) => <section id={id(t)}><h2>{t}</h2>{ps.map((x: string) => <p set:html={x} />)}</section>)}</div></div></div></Page>

@@ -1,0 +1,12 @@
+---
+import Legal from "../components/Legal.astro"; import { C } from "../data/clinic";
+const items = [
+  ["General information only", ["The pages on this website explain common dental conditions and treatments. They are not a diagnosis, a prescription or a treatment plan, and reading them does not make you a patient of the clinic."]],
+  ["See a dentist", ["Two people with the same symptom can need different treatment. Do not delay care, or change or stop medicine, because of something you read here."]],
+  ["Times and results", ["Healing times, number of visits and how long treatments last are typical ranges. Yours may differ."]],
+  ["Drawings, not patients", ["The before and after pictures are drawings made to explain treatments. They do not show patients of the clinic and do not predict results."]],
+  ["Emergencies", ['This website and its form are not monitored for emergencies. See <a href="/dental-emergency">what to do in an emergency</a>, or dial <a href="tel:112">112</a>.']],
+  ["Questions", [`Call <a href="tel:${C.tel}">${C.phone}</a>.`]],
+];
+---
+<Legal title="Medical Disclaimer | Park-West Family Dentistry®" desc="The dental information on this website is general education. It does not replace an examination by a dentist at Park-West Family Dentistry® or elsewhere." crumbs={[["Medical disclaimer", "/medical-disclaimer"]]} h1={["Medical", "disclaimer", ""]} items={items} />

@@ -1,0 +1,13 @@
+---
+import Page from "./Page.astro"; import Faq from "./Faq.astro"; import { GUIDES } from "../data/guides"; import { bySlug } from "../data/services"; import { ART } from "../lib/art";
+const g = GUIDES.find(x => x.slug === Astro.props.slug)!;
+const name = g.h1.join(" ").replace(" ?", "?");
+const schema = [{ "@type": "Article", "@id": "@url", headline: name, description: g.meta, inLanguage: "en-IN", image: "@origin/img/og.jpg", datePublished: "2026-12-22", dateModified: "2026-12-22", author: { "@id": "@origin/#clinic" }, publisher: { "@id": "@origin/#clinic" }, mainEntityOfPage: "@url" }, { "@type": "FAQPage", mainEntity: g.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+---
+<Page title={g.title} desc={g.meta} crumbs={[["Guides", "/guides"], [name, "/guides/" + g.slug]]} h1={g.h1} lead={g.lead} schema={schema}>
+  <div class="sec"><div class="wrap">
+    <div class="tbl" tabindex="0" role="region" aria-label="Comparison table"><table class={"c" + g.cols.length}><thead><tr>{g.cols.map(c => c ? <th scope="col">{c}</th> : <td></td>)}</tr></thead><tbody>{g.rows.map(r => <tr><th scope="row">{r[0]}</th>{r.slice(1).map(c => <td>{c}</td>)}</tr>)}</tbody></table></div><p class="note" style="margin-bottom:clamp(56px,7vw,104px)">Times are typical ranges. Yours depends on an examination.</p>
+    {g.body.map(([t, p]) => <section class="two"><h2 class="rv">{t}</h2><div class="prose rv">{p.map(x => <p>{x}</p>)}</div></section>)}
+    <section class="two"><h2 class="rv">Questions</h2><Faq items={g.faqs} /></section></div></div>
+  <section class="sec mist"><div class="wrap"><div class="head"><h2>Read about each option</h2></div><div class="cards three">{g.links.map(bySlug).map(r => <a class="card" href={"/" + r.slug}><span class="v" set:html={ART[r.art]()} /><b>{r.name}</b><span>{r.short}</span></a>)}</div></div></section>
+</Page>

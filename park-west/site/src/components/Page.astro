@@ -1,0 +1,10 @@
+---
+// Plain page: title band plus content.
+import Base from "./Base.astro"; import Crumb from "./Crumb.astro"; import Acc from "./Acc.astro"; import Cta from "./Cta.astro";
+const { title, desc, crumbs, h1, lead, schema, cta = true, noindex } = Astro.props;
+---
+<Base title={title} desc={desc} crumbs={crumbs} schema={schema} noindex={noindex}>
+  <section class="ph"><div class:list={["wrap ph-in", { one: !Astro.slots.has("art") }]}><div class="ph-t"><Crumb items={crumbs} /><h1><Acc h={h1} /></h1>{lead && <p class="lead">{lead}</p>}<slot name="act" /></div><slot name="art" /></div></section>
+  <slot />
+  {cta && <Cta />}
+</Base>

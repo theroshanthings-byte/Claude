@@ -1,0 +1,7 @@
+---
+import Page from "../../components/Page.astro"; import { GUIDES } from "../../data/guides"; import { ART } from "../../lib/art";
+const more = [["/first-visit", "Your first visit", "What happens, what to bring and what to ask.", "crown"], ["/dental-emergency", "Tooth pain and emergencies", "What to do before you reach a dentist.", "filling"], ["/before-after", "Before and after", "Drag to see what each treatment changes.", "white"]];
+---
+<Page title="Dental Guides for Patients | Park-West Family Dentistry®" desc="Plain comparisons to help you decide: implant, bridge or denture, aligners or braces, root canal or extraction, plus first visit and emergency advice." crumbs={[["Guides", "/guides"]]} h1={["Guides for", "deciding", ""]} lead="Short comparisons for the choices patients find hardest.">
+  <div class="sec"><div class="wrap"><div class="cards">{GUIDES.map(g => <a class="card" href={"/guides/" + g.slug}><span class="v" set:html={ART[g.art]()} /><b>{g.h1.join(" ").replace(" ?", "?")}</b><span>{g.card}</span></a>)}{more.map(([h, t, d, a]) => <a class="card" href={h}><span class="v" set:html={ART[a]()} /><b>{t}</b><span>{d}</span></a>)}</div></div></div>
+</Page>

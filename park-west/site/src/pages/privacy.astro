@@ -1,0 +1,17 @@
+---
+import Legal from "../components/Legal.astro"; import { C } from "../data/clinic";
+const contact = `Call <a href="tel:${C.tel}">${C.phone}</a> or write to <a href="mailto:${C.email}">${C.email}</a>.`;
+const items = [
+  ["What we collect", ["From the appointment form: your name, phone number, preferred date and time, the treatment you ask about, and any message you add.", "At the clinic: your health history, examination findings, images, treatment records and payment details. Health information is sensitive, so please keep it brief in the online form and tell us the rest in person."]],
+  ["Why we use it", ["To contact you about your appointment, to plan and give treatment, to keep the records the law asks for, and to answer you. We do not sell your information."]],
+  ["Your consent", ["The appointment form asks for your consent before you send it. You can withdraw consent at any time by contacting us. We may still have to keep treatment records that the law requires."]],
+  ["Who can see it", ["The clinic’s staff who need it. Dental laboratories, imaging centres or specialists involved in your care receive only what they need. Otherwise we do not disclose your information without your consent, unless the law requires it."]],
+  ["Where it is stored", ["Form requests are stored in the clinic’s Wix account. Wix hosts this website and processes the information for us, and its servers may be outside India."]],
+  ["Cookies and other services", ["Wix uses cookies that are needed to run and protect the website. The Google map loads only when you press the button to show it, and Google may then collect data. WhatsApp messages are handled under WhatsApp’s own policy."]],
+  ["How long we keep it", ["Requests that do not lead to a visit are kept only as long as needed to deal with them. Treatment records are kept for the period that the law and professional rules require."]],
+  ["Your rights", ["You may ask to see the information we hold about you, correct it, or have it erased where the law allows. You may also raise a complaint with us first, and then with the Data Protection Board of India where it applies."]],
+  ["Children", ["A parent or guardian should send requests for anyone under 18."]],
+  ["Contact and complaints", [contact]],
+];
+---
+<Legal title="Privacy Policy | Park-West Family Dentistry®" desc="How Park-West Family Dentistry® in Coimbatore collects, uses, stores and protects your personal and health information, and the choices you have." crumbs={[["Privacy policy", "/privacy"]]} h1={["Privacy", "policy", ""]} lead="What we collect, why, and how to have it corrected or removed." items={items} />

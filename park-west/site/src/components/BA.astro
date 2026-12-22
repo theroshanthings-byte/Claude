@@ -1,0 +1,22 @@
+---
+// Before/after slider. Drawn scenes only. To use a real, consented pair, pass before/after as <img> html.
+import { mouth, jaw } from "../lib/art"; import Icon from "./Icon.astro";
+const S: Record<string, any> = {
+  "implant-smile": { n: "Smile view", b: () => mouth({ missing: [3] }), a: () => mouth(), t: ["Gap", "Implant crown"], l: "one missing front tooth, then the space filled by a crown on an implant" },
+  "implant-inside": { n: "Inside view", b: () => jaw({ mid: "gap", view: "0 54 640 372" }), a: () => jaw({ mid: "implant", view: "0 54 640 372" }), t: ["Missing root", "Post and crown"], l: "jaw bone with a missing tooth, then the same place with an implant post and crown" },
+  aligners: { n: "Aligners", b: () => mouth({ crooked: 1 }), a: () => mouth(), t: ["Crowded", "Aligned"], l: "crowded front teeth, then the same teeth in line" },
+  whitening: { n: "Whitening", b: () => mouth({ shade: "stained" }), a: () => mouth(), t: ["Stained", "Lighter"], l: "stained teeth, then a lighter natural shade" },
+  veneers: { n: "Veneers", b: () => mouth({ chipped: true, shade: "stained" }), a: () => mouth(), t: ["Chipped", "Restored"], l: "chipped front teeth, then even edges" },
+};
+const { scenes } = Astro.props; const first = scenes[0]; const id = "ba" + scenes.join("");
+---
+<div class="ba-set">
+  {scenes.length > 1 && <div class="seg" role="group" aria-label="Choose a view">{scenes.map((k: string, i: number) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-ba-tab={id + k}>{S[k].n}</button>)}</div>}
+  {scenes.map((k: string, i: number) => <figure class="ba" id={id + k} hidden={i > 0} style="--x:50%">
+    <div class="ba-b" set:html={S[k].b()} /><div class="ba-a" set:html={S[k].a()} />
+    <span class="ba-l">{S[k].t[0]}</span><span class="ba-l r">{S[k].t[1]}</span>
+    <span class="ba-h" aria-hidden="true"><Icon n="drag" s={24} /></span>
+    <input type="range" min="0" max="100" value="50" aria-label={"Compare before and after: " + S[k].l} />
+  </figure>)}
+  <p class="note">Drawing for explanation, not a patient. Results differ from person to person.</p>
+</div>

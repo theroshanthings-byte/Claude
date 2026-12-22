@@ -1,0 +1,12 @@
+---
+import { SYMPTOMS, bySlug } from "../data/services"; import { ART } from "../lib/art"; import Icon from "./Icon.astro";
+---
+<div class="fnd" data-fnd>
+  <div class="fnd-q" role="tablist" aria-label="What is bothering you?" aria-orientation="vertical">{SYMPTOMS.map((s, i) => <button type="button" role="tab" id={"fq" + i} aria-controls={"fp" + i} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{s.q}</button>)}</div>
+  <div class="fnd-a">{SYMPTOMS.map((s, i) => <div role="tabpanel" id={"fp" + i} aria-labelledby={"fq" + i} hidden={i > 0} class="fnd-p">
+    <div class="fnd-art" set:html={ART[bySlug(s.go[0]).art]()} />
+    <div class="fnd-t"><p class="big">{s.a}</p>
+      <p class="fnd-l">{s.go.map(g => <a href={"/" + g}>{bySlug(g).name}<Icon n="arrow" s={18} /></a>)}</p>
+      <div class="row"><a class="btn" href={"/book?t=" + encodeURIComponent(bySlug(s.go[0]).form)}>Book for this</a>{s.urgent && <a class="lnk" href="/dental-emergency">What to do right now</a>}</div></div>
+  </div>)}</div>
+</div>

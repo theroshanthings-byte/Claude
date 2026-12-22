@@ -1,0 +1,35 @@
+---
+import { C } from "../data/clinic";
+import { SERVICES } from "../data/services";
+const { title, desc, schema = [], crumbs = [], noindex = false } = Astro.props;
+const origin = Astro.url.origin.replace("http://", Astro.url.hostname === "localhost" ? "http://" : "https://");
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const url = origin + (path === "/" ? "/" : path);
+const abs = (p: string) => origin + p;
+const clinic = {
+  "@type": "Dentist", "@id": abs("/#clinic"), name: C.name, alternateName: "Park West Dental", slogan: C.tagline, url: abs("/"),
+  image: abs("/img/og.jpg"), logo: abs("/apple-touch-icon.png"), telephone: C.tel, email: C.email,
+  address: { "@type": "PostalAddress", streetAddress: `${C.street}, ${C.area}`, addressLocality: C.city, addressRegion: C.state, postalCode: C.pin, addressCountry: "IN" },
+  geo: { "@type": "GeoCoordinates", latitude: C.lat, longitude: C.lng }, hasMap: C.map,
+  openingHoursSpecification: [["09:30", "13:30"], ["16:30", "19:30"]].map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens, closes })),
+  areaServed: { "@type": "City", name: C.city }, medicalSpecialty: "Dentistry", sameAs: [C.ig, C.fb], employee: { "@id": abs("/dr-abhishek-john-samuel#doctor") },
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Dental services", itemListElement: SERVICES.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: abs("/" + s.slug) } })) },
+};
+const graph: any[] = [clinic, { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: C.name, inLanguage: "en-IN", publisher: { "@id": abs("/#clinic") } }];
+if (crumbs.length) graph.push({ "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...crumbs].map(([name, href]: any, i: number) => ({ "@type": "ListItem", position: i + 1, name, item: abs(href) })) });
+const fill = (o: any): any => JSON.parse(JSON.stringify(o).replaceAll('"@origin', '"' + origin).replaceAll('"@url"', JSON.stringify(url)));
+graph.push(...fill(schema));
+---
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title><meta name="description" content={desc} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={url} />
+<meta property="og:type" content="website" /><meta property="og:site_name" content={C.name} /><meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={url} />
+<meta property="og:image" content={abs("/img/og.jpg")} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Dr. Abhishek John Samuel at Park-West Family Dentistry®, Coimbatore" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#C4E1E3" />
+<link rel="icon" type="image/png" href="/favicon.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/playfair-bi.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")} />
+<script is:inline>document.documentElement.classList.add("js")</script>

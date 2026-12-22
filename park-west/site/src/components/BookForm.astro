@@ -1,0 +1,56 @@
+---
+import { getForm } from "../wix/forms/forms"; import { C } from "../data/clinic";
+const FORM_ID = "190d05c6-4494-44f7-9ae1-be9dc90da705";
+let initial: any = null; try { initial = await getForm(FORM_ID); } catch { /* the browser loads it instead */ }
+---
+<div id="bk" data-form={FORM_ID} data-wa={C.wa}><form class="form" novalidate><div class="skel" aria-label="Loading the form"></div></form></div>
+<noscript><p>Please call <a href={"tel:" + C.tel}>{C.phone}</a> or use <a href={C.wa}>WhatsApp</a> to book.</p></noscript>
+<script type="application/json" id="bk-i" is:inline set:html={JSON.stringify(initial).replace(/</g, "\\u003c")} />
+<script>
+  import { createFormStore, FORM_ERROR } from "../wix/forms/form-store";
+  import { phoneCountryOptions, phoneCountryLabel } from "../wix/phone-core";
+  const box = document.getElementById("bk")!, form = box.querySelector("form")!, init = JSON.parse(document.getElementById("bk-i")!.textContent || "null");
+  const store: any = createFormStore({ formId: box.dataset.form!, ...(init ? { initialForm: init } : {}) });
+  const el = (t: string, a: Record<string, any> = {}, ...k: (Node | string)[]) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) if (v !== false && v != null) n === "class" ? (e.className = v) : e.setAttribute(n, v === true ? "" : v); e.append(...k); return e; };
+  const refs: Record<string, { err: HTMLElement; ctl: HTMLElement[] }> = {}; let built = false, btn: HTMLButtonElement, top: HTMLElement;
+  const pre = new URLSearchParams(location.search).get("t");
+  // Fields come from the form in the Wix dashboard; nothing here names one.
+  function build(f: any) {
+    built = true; form.replaceChildren();
+    for (const x of f.fields) {
+      const id = "f-" + x.target, eid = "err-" + x.target, set = (v: any) => store.setValue(x.target, v), blur = () => store.validate(x.target);
+      const base = { id, name: x.target, "aria-describedby": eid, required: x.required }, err = el("p", { class: "err", id: eid }), ctl: HTMLElement[] = [];
+      const star = x.required ? "" : " (optional)"; let node: HTMLElement;
+      const on = (c: any) => { ctl.push(c); c.addEventListener("input", () => set(c.type === "checkbox" ? c.checked : c.value)); c.addEventListener("change", () => set(c.type === "checkbox" ? c.checked : c.value)); c.addEventListener("blur", blur); return c; };
+      if (x.control === "checkbox") node = el("div", { class: "fld w" }, el("label", { class: "chk" }, on(el("input", { ...base, type: "checkbox" })), el("span", {}, x.label)), err);
+      else if (x.control === "select" && x.choices.length <= 4) node = el("div", { class: "fld w", role: "radiogroup", "aria-labelledby": id + "l" }, el("span", { class: "lb", id: id + "l" }, x.label + star), el("div", { class: "chips" }, ...x.choices.map((c: any) => { const i = el("input", { type: "radio", name: x.target, value: c.value, "aria-describedby": eid }); ctl.push(i); i.addEventListener("change", () => { set(c.value); blur(); }); return el("label", {}, i, el("span", {}, c.label)); })), err);
+      else {
+        let c: HTMLElement;
+        if (x.control === "select") { c = on(el("select", base, el("option", { value: "" }, "Choose one"), ...x.choices.map((o: any) => el("option", { value: o.value }, o.label)))); if (pre && x.choices.some((o: any) => o.value === pre)) { (c as HTMLSelectElement).value = pre; queueMicrotask(() => set(pre)); } }
+        else if (x.control === "textarea") c = on(el("textarea", { ...base, rows: 4, maxlength: x.validation.maxLength }));
+        else if (x.control === "phone") {
+          const cc = el("select", { "aria-label": "Country code" }) as HTMLSelectElement; const opts = phoneCountryOptions(x.validation.allowedCountryCodes) as any[];
+          opts.forEach(o => cc.append(el("option", { value: o.iso2 }, o.label))); const cur = store.getState().phoneCountries?.[x.target] ?? "IN"; cc.value = cur;
+          const short = () => { [...cc.options].forEach(o => { const full = opts.find(p => p.iso2 === o.value).label; o.textContent = o.selected ? phoneCountryLabel(o.value) : full; }); }; short();
+          cc.addEventListener("change", () => { store.setPhoneCountry(x.target, cc.value); short(); });
+          c = el("div", { class: "ph-n" }, cc, on(el("input", { ...base, type: "tel", inputmode: "tel", autocomplete: "tel-national" })));
+        } else c = on(el("input", { ...base, type: x.control === "date" ? "date" : x.control === "email" ? "email" : x.control === "number" ? "number" : "text", min: x.validation.minDate, max: x.validation.maxDate, maxlength: x.validation.maxLength, autocomplete: x.identifier === "CONTACTS_FIRST_NAME" ? "name" : null }));
+        node = el("div", { class: "fld" + (x.control === "textarea" ? " w" : "") }, el("label", { for: id }, x.label + star), c, err);
+      }
+      refs[x.target] = { err, ctl }; form.append(node);
+    }
+    top = el("p", { class: "err", role: "alert" }); btn = el("button", { class: "btn", type: "submit" }, f.submitText || "Send request") as HTMLButtonElement;
+    form.append(el("div", { class: "fld w" }, top, el("div", { class: "row" }, btn)));
+  }
+  function draw() {
+    const s = store.getState();
+    if (s.outcome) { const d = el("div", { class: "done", tabindex: "-1" }); d.innerHTML = '<svg class="t" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5"/><path d="m7.500 12.500 3 3 6-6.500"/></svg><h2>Request sent</h2>'; d.append(el("p", { class: "lead" }, s.outcome.message || "Thank you. We will contact you to confirm the time."), el("a", { class: "lnk", href: "/first-visit" }, "What to bring to your first visit")); box.replaceChildren(d); d.focus(); return; }
+    if (s.closed) { form.replaceChildren(el("p", { class: "lead w" }, s.form?.disabledMessage || "Online requests are closed right now. Please call or use WhatsApp.")); return; }
+    if (!s.form) { if (s.errors[FORM_ERROR]) form.replaceChildren(el("p", { class: "fld w" }, "The form could not load. Please call 93843 54888 or ", el("a", { href: box.dataset.wa! }, "message us on WhatsApp"), ".")); return; }
+    if (!built) build(s.form);
+    for (const [k, r] of Object.entries(refs)) { const m = s.errors[k] ?? ""; r.err.textContent = m; r.ctl.forEach(c => m ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid")); }
+    top.textContent = s.errors[FORM_ERROR] ?? ""; btn.disabled = s.loading; btn.textContent = s.loading ? "Sending…" : (s.form.submitText || "Send request");
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); store.submit(e); });
+  store.subscribe(draw); draw(); store.start();
+</script>

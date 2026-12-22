@@ -1,0 +1,19 @@
+---
+import Legal from "../components/Legal.astro"; import { C } from "../data/clinic";
+const contact = `Call <a href="tel:${C.tel}">${C.phone}</a> or write to <a href="mailto:${C.email}">${C.email}</a>.`;
+const items = [
+  ["About these terms", [`These terms cover this website, appointment requests and consultations at ${C.name}, ${C.street}, ${C.area}, ${C.city} ${C.pin}. By sending a request or attending a consultation you agree to them.`]],
+  ["Appointments", ["A request sent through this website, by phone or on WhatsApp is not a confirmed appointment. It is confirmed when the clinic replies with a date and time.", "Please tell us as early as you can if you need to change or cancel. The clinic may have to move an appointment, for example when an urgent case needs attention, and will contact you if so."]],
+  ["Consultation and consent", ["By booking, you allow the clinic’s dentists to assess your health history and provide dental care. Any opinion given at a first consultation is preliminary and may change after examination, images or tests.", "Treatment starts only after it has been explained to you and you have agreed. For anyone under 18, a parent or guardian must agree."]],
+  ["Your responsibilities", ["Give complete and correct information about your health, medicines and allergies. The clinic is not responsible for harm caused by information that was wrong or left out.", "Follow the instructions given before and after treatment, and attend reviews."]],
+  ["Online consultations", ["Where the clinic agrees to a video consultation, the link is sent to you by email or message. There is no physical examination, so advice is limited to what can be seen and what you tell us. The session may be recorded for your clinical record, and you will be told before it starts.", "A prescription may be sent after the session if the dentist considers it suitable. Do not use online consultations for an emergency."]],
+  ["Fees", ["The cost of each treatment option is explained before treatment begins. This website does not list prices. If the plan has to change, the new cost is discussed with you first."]],
+  ["Results", ["Healing and results differ from person to person. No result is guaranteed. Drawings and comparisons on this website explain how treatments work and do not predict your outcome."]],
+  ["Liability", ["The website and its information are provided as they are and as available. To the extent the law allows, the clinic’s liability is limited to the professional services it provides. Nothing here removes rights you have under Indian law, including consumer law, or liability for negligence."]],
+  ["Using this website", ["You may read, share and print pages for personal use. The name, logo, text, photographs and drawings belong to the clinic or its licensors and may not be used commercially without permission.", "Links to other services, such as Google Maps and WhatsApp, are governed by those companies’ own terms."]],
+  ["Personal information", ['Health details and records are used for your treatment and are explained in the <a href="/privacy">privacy policy</a>.']],
+  ["Law and changes", ["These terms follow the laws of India, and the courts at Coimbatore have jurisdiction, subject to any right you have to go elsewhere under consumer law. The date on this page shows when they last changed."]],
+  ["Contact", [contact]],
+];
+---
+<Legal title="Terms and Conditions | Park-West Family Dentistry®" desc="Terms for using this website, requesting appointments and attending consultations at Park-West Family Dentistry®, Saibaba Colony, Coimbatore." crumbs={[["Terms and conditions", "/terms"]]} h1={["Terms and", "conditions", ""]} lead="What you can expect from us, and what we ask of you." items={items} />
