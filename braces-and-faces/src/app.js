@@ -26,10 +26,10 @@
   var goal = document.getElementById('goal');
   if (goal) {
     var D = {
-      align: ['Clear Aligners', 'Near-invisible, removable trays. You see a digital preview of your result before treatment starts.', 'clear-aligners.html', 'Hi, I want to straighten my teeth. Am I a candidate for clear aligners?'],
+      align: ['Aligners or Braces', 'Invisalign aligners, or metal or ceramic braces. Dr. Gowtham tells you which suits you after a check-up.', 'clear-aligners.html', 'Hi, I want to straighten my teeth. Am I a candidate for clear aligners?'],
       missing: ['Dental Implants', 'Fixed teeth that look, feel and chew like your own. No slipping dentures.', 'dental-implants.html', 'Hi, I have missing teeth and want to know about implants.'],
       makeover: ['Full Mouth Rehabilitation', 'One planned journey that restores bite, comfort and looks together.', 'full-mouth-rehabilitation.html', 'Hi, I need a full mouth treatment plan.'],
-      care: ['General & Family Care', 'Check-ups, cleaning, fillings, root canals and kids dentistry, done gently.', '#visit', 'Hi, I need a dental check-up. When can I come in?']
+      care: ['General & Family Care', 'Check-ups and cleaning. Message us and we will guide you to the right care.', '#visit', 'Hi, I need a dental check-up. When can I come in?']
     };
     var bs = goal.querySelectorAll('[data-goal]');
     var set = function (k) {

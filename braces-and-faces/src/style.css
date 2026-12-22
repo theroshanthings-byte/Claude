@@ -260,3 +260,5 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold
   .mq-track,.zm img,.progress{animation:none!important}
   .card,.card .im img,.btn,.reels a{transition:none}
 }
+
+@media (max-width:760px){.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trust div{min-width:0}.trust b{font-size:17px}.trust span{font-size:12px}.tbl table{font-size:14px}}

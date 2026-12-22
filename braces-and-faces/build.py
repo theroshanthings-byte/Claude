@@ -12,16 +12,16 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 
 CONFIG = {
-    'wa': '91XXXXXXXXXX',              # WhatsApp number, digits only, with 91
-    'tel': '+91XXXXXXXXXX',            # Call number
-    'tel_label': '[+91 XXXXX XXXXX]',
-    'address': '[Street address], [Area], Coimbatore – [PIN]',
-    'hours': 'Mon–Sat [10 AM – 8 PM] · Sun [by appointment]',
-    'maps': 'https://www.google.com/maps/search/?api=1&query=Braces+and+Faces+Dental+Coimbatore',
+    'wa': '919894994343',              # WhatsApp number, digits only, with 91
+    'tel': '+919894994343',            # Call number
+    'tel_label': '+91 98949 94343',
+    'address': '391/1, 1st Floor (above Green Trends Salon), Trichy Road, opp. Shanthi Social Services, Vasanth Nagar, Singanallur, Coimbatore – 641005',
+    'hours': 'Call or WhatsApp to book your visit',   # replace with real timings when confirmed
+    'maps': 'https://www.google.com/maps/search/?api=1&query=Braces+and+Faces+Dental+Studio+Singanallur+Coimbatore',
+    'map_embed': 'https://www.google.com/maps?q=Braces+and+Faces+Dental+Studio+Trichy+Road+Singanallur+Coimbatore+641005&output=embed',
     'instagram': 'https://instagram.com/bracesandfaces.cbe',
-    'rating': '[4.9]', 'reviews': '[XXX]',
-    'quals': '[BDS, MDS – Orthodontics]',
-    'offer': ('[OFFER]', 'Free 3D smile scan this month · limited slots'),
+    'title': 'Chief Dental Surgeon &amp; Orthodontist',
+    'offer': None,                     # e.g. ('OFFER', 'Free consultation this month')
 }
 
 IMG_NAMES = ['hero', 'fmr', 'aligners-wide', 'implants', 'd-aligner', 'd-twoaligners', 'd-floss', 'd-xray', 'd-chart',
@@ -55,9 +55,9 @@ def btn_call(label='Call the clinic', cls='btn btn-line'):
 def layout(fname, title, desc, active, msg, body, offer=True):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if t == active else ""}>{t}</a>' for h, t in PAGES)
     fnav = ''.join(f'<a href="{h}">{t}</a>' for h, t in PAGES[1:]) + f'<a href="{CONFIG["instagram"]}" target="_blank" rel="noopener">Instagram</a>'
-    off = f'<div class="offer"><b>{CONFIG["offer"][0]}</b> {CONFIG["offer"][1]}</div>' if offer else ''
+    off = f'<div class="offer"><b>{CONFIG["offer"][0]}</b> {CONFIG["offer"][1]}</div>' if offer and CONFIG['offer'] else ''
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Dentist', 'name': 'Braces & Faces – The Dental & Aesthetic Studio',
-                     'address': {'@type': 'PostalAddress', 'addressLocality': 'Coimbatore', 'addressRegion': 'Tamil Nadu', 'addressCountry': 'IN'},
+                     'telephone': CONFIG['tel'], 'address': {'@type': 'PostalAddress', 'streetAddress': '391/1, 1st Floor, Trichy Road, Vasanth Nagar, Singanallur', 'addressLocality': 'Coimbatore', 'postalCode': '641005', 'addressRegion': 'Tamil Nadu', 'addressCountry': 'IN'},
                      'sameAs': [CONFIG['instagram']]})
     return f'''<!DOCTYPE html>
 <html lang="en" data-wa="{CONFIG['wa']}">
@@ -171,7 +171,7 @@ def final(title, msg, cta):
     return f'''<section class="sec"><div class="wrap final">
 <div class="rv">{LOGO.format(s=44)}</div>
 <h2 class="rv">{title}</h2>
-<p class="lead rv" style="text-align:center">Message us. Dr. Gowtham's team replies the same day.</p>
+<p class="lead rv" style="text-align:center">Message or call us to book your visit with Dr. Gowtham.</p>
 <div class="btns rv">{btn_wa(cta, msg)}{btn_call('Call ' + CONFIG['tel_label'])}</div>
 </div></section>'''
 
@@ -181,15 +181,15 @@ def faq(items):
 
 # ---------------- HOME ----------------
 H_MSG = 'Hi, I would like to book a consultation at Braces & Faces.'
-MQ = ''.join(f'<span>{t}</span><span class="s">✦</span>' for t in ['Clear Aligners', 'Dental Implants', 'Full Mouth Rehabilitation', 'Smile Design', 'Braces', 'Kids Dentistry'])
-home = hero('ORTHODONTIC &amp; AESTHETIC DENTISTRY · COIMBATORE', f'Your smile, {g("designed")} to last.',
-            'Clear aligners, implants and full-mouth smile makeovers, planned in 3D by Dr. Gowtham R.',
-            'Book on WhatsApp', H_MSG, ['3D smile preview', 'Written plan', 'EMI options'],
-            photo('fmr', 'Dr. Gowtham R explaining a treatment plan with a jaw model', ('Dr. Gowtham R', CONFIG['quals']), pos='50% 30%'),
-            [(CONFIG['rating'] + ' ★', 'Google rating'), ('[X,XXX]+', 'Smiles treated'), ('3D', 'Smile preview first')])
+MQ = ''.join(f'<span>{t}</span><span class="s">✦</span>' for t in ['Invisalign Clear Aligners', 'Metal Braces', 'Ceramic Braces', 'Teeth Alignment', 'Dental Implants', 'Full Mouth Rehabilitation', 'Smile Design'])
+home = hero('ORTHODONTIST-LED DENTAL STUDIO · SINGANALLUR, COIMBATORE', f'Your smile, {g("designed")} to last.',
+            'Invisalign clear aligners, metal and ceramic braces, and complete smile makeovers by Dr. Gowtham R, Chief Dental Surgeon and Orthodontist.',
+            'Book on WhatsApp', H_MSG, ['Invisalign provider', 'Metal &amp; ceramic braces', 'Written treatment plan'],
+            photo('fmr', 'Dr. Gowtham R explaining a treatment plan with a jaw model', ('Dr. Gowtham R', 'Orthodontist'), pos='50% 30%'),
+            [('Invisalign®', 'Provider'), ('Orthodontist', 'Led studio'), ('Trichy Rd', 'Singanallur')])
 home += f'<div class="mq" aria-hidden="true"><div class="mq-track">{MQ}{MQ}</div></div>'
-cards = [('clear-aligners.html', 'd-twoaligners', 'Clear aligner trays', 'MOST ASKED', 'Clear Aligners', 'Invisible straightening. See your final smile before day one.', 'EMI from ₹[X,XXX]/mo'),
-         ('dental-implants.html', 'd-xray', 'Dental X-ray used to plan implants', 'FIXED TEETH', 'Dental Implants', 'Replace missing teeth or loose dentures with teeth that stay.', 'From ₹[XX,XXX] / tooth'),
+cards = [('clear-aligners.html', 'd-twoaligners', 'Clear aligner trays', 'MOST ASKED', 'Clear Aligners', 'Invisible straightening. See your final smile before day one.', 'Invisalign provider'),
+         ('dental-implants.html', 'd-xray', 'Dental X-ray used to plan implants', 'FIXED TEETH', 'Dental Implants', 'Replace missing teeth or loose dentures with teeth that stay.', 'Written plan &amp; quote'),
          ('full-mouth-rehabilitation.html', 'd-chart', 'Treatment chart explained by the doctor', 'COMPLETE MAKEOVER', 'Full Mouth Rehab', 'Worn, broken or missing teeth restored in one planned journey.', 'Custom fixed quote')]
 cc = ''.join(f'<a class="card rv d{i+1}" href="{h}"><div class="im"><img src="{img(im)}" alt="{alt}" loading="lazy"></div><div class="bd"><span class="k">{k}</span><h3>{t}</h3><p style="margin:0">{d}</p><div class="ft"><span>{p}</span><span>Explore →</span></div></div></a>' for i, (h, im, alt, k, t, d, p) in enumerate(cards))
 home += f'''<section class="sec"><div class="wrap">
@@ -205,27 +205,17 @@ home += f'''<section class="sec"><div class="wrap">
 <button class="choice" data-goal="care" aria-pressed="false">Pain, cleaning, check-up</button>
 </div></div>
 <div class="panel rv d1" aria-live="polite"><p class="eyebrow" style="margin:0">WE RECOMMEND</p>
-<div class="ttl" id="rec-title">Clear Aligners</div><p class="p" id="rec-text" style="max-width:none">Near-invisible, removable trays.</p>
+<div class="ttl" id="rec-title">Aligners or Braces</div><p class="p" id="rec-text" style="max-width:none">Invisalign aligners, or metal or ceramic braces. Dr. Gowtham tells you which suits you after a check-up.</p>
 <div class="btns"><a class="btn btn-dark" id="rec-wa" href="{wa(H_MSG)}" target="_blank" rel="noopener">{DOT}Ask on WhatsApp</a><a class="btn btn-line" id="rec-page" href="clear-aligners.html">See treatment</a></div>
 </div>
 </div></section>
 <section class="sec"><div class="wrap split">
 {photo('hero', 'Portrait of Dr. Gowtham R at the Braces &amp; Faces studio', None, ratio='4/3.6', pos='50% 20%')}
 <div class="stack rv d1"><p class="eyebrow">MEET YOUR DOCTOR</p><h2>Dr. Gowtham R</h2>
-<p style="margin:0;font-weight:600;color:var(--gold-d)">{CONFIG['quals']} · [Memberships]</p>
+<p style="margin:0;font-weight:600;color:var(--gold-d)">{CONFIG['title']}</p>
 <p class="quote">“I'll show you your new smile on screen before we touch a single tooth.”</p>
-<div class="doc-stats"><div><b>[XX]+</b><span>Years of practice</span></div><div><b>[XXX]+</b><span>Aligner cases</span></div><div><b>[XXX]+</b><span>Implants placed</span></div></div>
+<div class="doc-stats"><div><b>Ortho</b><span>Specialist in teeth alignment</span></div><div><b>Invisalign®</b><span>Provider</span></div><div><b>3 ways</b><span>Aligners, metal or ceramic braces</span></div></div>
 <div class="btns">{btn_wa('Ask Dr. Gowtham on WhatsApp', 'Hi Dr. Gowtham, I have a question about my teeth.')}</div>
-</div>
-</div></section>
-<section class="sec ivory"><div class="wrap split top">
-<div class="stack rv"><h2>Drag to see the {g("change")}</h2>
-<div class="ba" data-ba><div class="after">After photo [add real case]</div><div class="before">Before photo [add real case]</div><div class="handle"></div><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" style="position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;height:100%"></div>
-<p class="note">Real patient photos will be added with consent.</p></div>
-<div class="stack rv d1">
-<div><span class="score">{CONFIG['rating']}<span> ★★★★★</span></span><p class="p">{CONFIG['reviews']} Google reviews</p></div>
-<div class="review"><p>“[Real Google review about aligners.]”</p><span>[Patient name] · Aligners</span></div>
-<div class="review"><p>“[Real Google review about implants.]”</p><span>[Patient name] · Implants</span></div>
 </div>
 </div></section>
 {reels(f'Dr. Gowtham {g("explains")}')}
@@ -233,12 +223,13 @@ home += f'''<section class="sec"><div class="wrap">
 <div class="stack rv"><h2>Questions, {g("answered")}</h2>
 {faq([('Do aligners hurt?', 'Most people feel mild pressure for a day or two with each new tray. No wires, no cuts.'),
       ('How long do implants take?', 'It depends on your bone and gums. You get a written timeline after your 3D scan.'),
-      ('Can I pay in EMIs?', '[Confirm EMI partners and terms before launch.]'),
+      ('Do you offer Invisalign?', 'Yes. Braces &amp; Faces is an Invisalign provider. Dr. Gowtham checks your teeth first and tells you honestly whether aligners or braces suit you better.'),
+      ('Metal or ceramic braces?', 'Both work well. Ceramic brackets are tooth-coloured and less visible; metal brackets are the sturdiest and most economical. You decide after the check-up.'),
       ('What happens at the first visit?', 'A full check-up, a scan or X-ray if needed, and a clear plan with costs before any treatment.')])}
 </div>
-<div class="visit rv d1" style="background:var(--white)"><div class="map">[Clinic photo or Google Map embed]</div>
+<div class="visit rv d1" style="background:var(--white)"><div class="map"><iframe src="{CONFIG['map_embed']}" title="Map to Braces &amp; Faces, Singanallur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <h3>Visit the studio</h3><p class="p">{CONFIG['address']}<br>{CONFIG['hours']}</p>
-<div class="btns"><a class="btn btn-line" href="{CONFIG['maps']}" target="_blank" rel="noopener">Get directions</a>{btn_wa('WhatsApp us', H_MSG)}</div></div>
+<div class="btns"><a class="btn btn-line" href="{CONFIG['maps']}" target="_blank" rel="noopener">Get directions</a>{btn_call('Call ' + CONFIG['tel_label'], 'btn btn-dark')}</div></div>
 </div></section>
 {final(f'Ready for a smile you {g("love")}?', H_MSG, 'Book on WhatsApp')}'''
 
@@ -246,11 +237,11 @@ home += f'''<section class="sec"><div class="wrap">
 AL_MSG = 'Hi, I want to know about clear aligners and book a 3D smile scan.'
 qs = ['Are your teeth crowded, gapped or crooked?', 'Are you 13 years or older?', 'Can you wear trays about 22 hours a day?']
 qhtml = ''.join(f'<div class="q"><p>{i+1}. {q}</p><div class="yn"><button class="choice" data-q="{i}" data-v="1" aria-pressed="false">Yes</button><button class="choice" data-q="{i}" data-v="0" aria-pressed="false">No</button></div></div>' for i, q in enumerate(qs))
-al = hero('CLEAR ALIGNERS · COIMBATORE', f'Straighten teeth, {g("invisibly")}.',
+al = hero('INVISALIGN® CLEAR ALIGNERS · COIMBATORE', f'Straighten teeth, {g("invisibly")}.',
           'See your new smile on screen before you start. Then wear trays nobody notices.',
-          'Book my 3D smile scan', AL_MSG, ['No wires', 'Removable', 'Eat what you love', 'EMI available'],
-          photo('aligners-wide', 'Dr. Gowtham R at the clinic, ready to explain clear aligners', ('Wear time', '[20–22] hours a day'), pos='38% 30%'))
-al += stats([('[XXX]+', 'Aligner cases by Dr. Gowtham'), ('3D', 'Preview before you pay'), ('[1–2] wks', 'Per new tray'), ('₹[X,XXX]/mo', 'EMI from')])
+          'Book my 3D smile scan', AL_MSG, ['Invisalign provider', 'No wires', 'Removable', 'Eat what you love'],
+          photo('aligners-wide', 'Dr. Gowtham R at the clinic, ready to explain clear aligners', ('Wear time', 'About 22 hours a day'), pos='38% 30%'))
+al += stats([('Invisalign®', 'Provider'), ('Orthodontist', 'Plans your case'), ('3D', 'Preview before you start'), ('Braces too', 'Metal &amp; ceramic')])
 al += f'''<section class="sec ivory"><div class="wrap split">
 <div class="stack rv"><p class="eyebrow">30-SECOND CHECK</p><h2>Are aligners {g("right")} for you?</h2>
 <p class="p">Three quick answers. We send them to Dr. Gowtham on WhatsApp so your first reply is already personal.</p>
@@ -259,17 +250,17 @@ al += f'''<section class="sec ivory"><div class="wrap split">
 <div class="result" aria-live="polite"><p><strong id="quiz-t">Answer all three</strong><span id="quiz-x"> to see your result.</span></p><a class="btn btn-dark btn-sm" id="quiz-wa" href="{wa(AL_MSG)}" target="_blank" rel="noopener">{DOT}Send my answers</a></div>
 </div>
 </div></section>'''
-al += table(f'Aligners {g("vs")} braces', ['', 'Clear aligners', 'Metal braces'],
-            [['How it looks', 'Near-invisible', 'Visible wires'], ['Food', 'No limits, trays come out', 'Avoid hard &amp; sticky'], ['Cleaning', 'Brush and floss normally', 'Around wires'], ['Clinic visits', 'Fewer, shorter', 'Regular tightening'], ['See result first', 'Yes, 3D preview', 'No']],
-            'Braces are still the better choice for some complex cases. Dr. Gowtham will tell you honestly which suits you.')
+al += table(f'Aligners {g("vs")} braces', ['', 'Invisalign aligners', 'Ceramic braces', 'Metal braces'],
+            [['How it looks', 'Near-invisible', 'Tooth-coloured, subtle', 'Visible metal'], ['Food', 'No limits, trays come out', 'Avoid hard &amp; sticky', 'Avoid hard &amp; sticky'], ['Cleaning', 'Brush and floss normally', 'Around brackets', 'Around brackets'], ['Clinic visits', 'Fewer, shorter', 'Regular adjustments', 'Regular adjustments'], ['See result first', 'Yes, 3D preview', 'No', 'No']],
+            'We offer all three. Braces are still the better choice for some cases. Dr. Gowtham will tell you honestly which suits you.')
 al += journey('HOW IT WORKS', f'Your 4-step {g("journey")}', 'From first scan to final smile, you know every step and every cost upfront.', [
-    ('3D scan, no messy moulds', 'A quick digital scan of your teeth in about [15] minutes.'),
+    ('3D scan, no messy moulds', 'A quick digital scan of your teeth. No trays of putty.'),
     ('See your future smile', 'Dr. Gowtham shows you a digital preview. You approve it before anything is made.'),
-    ('Wear, switch, repeat', 'A new set of trays every [1–2] weeks. Short check-ins at the studio.'),
+    ('Wear, switch, repeat', 'A new set of trays every one to two weeks. Short check-ins at the studio.'),
     ('Keep it with retainers', 'Retainers hold your new smile in place for good.')])
-al += invest('Ask about EMI on WhatsApp', 'From ₹[XX,XXX]', 'or EMI from ₹[X,XXX] / month',
-             ['3D scan and digital smile preview', 'All aligner trays for your plan', 'Check-ups during treatment', 'First set of retainers [confirm]'],
-             'Hi, I want to know the cost and EMI options for clear aligners.',
+al += invest('Ask the cost on WhatsApp', 'Priced for your case', 'Total cost in writing before you start',
+             ['Check-up by Dr. Gowtham', '3D scan and digital smile preview', 'Written plan with the full cost', 'Check-ups during treatment'],
+             'Hi, I want to know the cost of clear aligners.',
              photo('d-twoaligners', 'Two clear aligner trays', None, cls='ph zm', ratio='4/3'))
 al += reels(f'Watch {g("before")} you decide')
 al += final(f'Your new smile starts with {g("one scan")}.', AL_MSG, 'Book my 3D smile scan')
@@ -280,7 +271,7 @@ im = hero('DENTAL IMPLANTS · COIMBATORE', f'Missing teeth? Get {g("fixed")} one
           "Bite, chew and smile like they're your own. No slipping, no glue.",
           'Get my implant plan', IM_MSG, ['Fixed, not removable', 'Looks natural', '3D planned'],
           photo('implants', 'Dr. Gowtham R pointing at a dental X-ray while planning implants', ('Planned on a scan', 'Before any surgery'), pos='60% 40%'))
-im += stats([('[XXX]+', 'Implants placed'), ('[X] yrs', 'Warranty [confirm]'), ('₹[X,XXX]/mo', 'EMI from'), (CONFIG['rating'] + ' ★', 'Google rating')])
+im += stats([('Scan', 'Planned before surgery'), ('Fixed', 'Not removable'), ('Natural', 'Shade-matched crowns'), ('Written', 'Quote before you start')])
 pains = ''.join(f'<div class="rv d{i % 3 + 1}"><i>{n}</i><p>{t}</p></div>' for i, (n, t) in enumerate([('01', 'Your denture slips when you talk or eat'), ('02', 'You avoid smiling in photos because of a gap'), ('03', 'You chew only on one side'), ('04', 'A bridge would mean cutting healthy teeth')]))
 im += f'''<section class="sec"><div class="wrap">
 <div class="head rv"><h2>Sound {g("familiar")}?</h2><p class="p">If any of these is you, implants can give you teeth that stay put.</p></div>
@@ -301,19 +292,19 @@ im += f'''<section class="sec"><div class="wrap">
 </div>
 </div></section>'''
 im += table(f'Why an {g("implant")}?', ['', 'Implant', 'Bridge', 'Denture'],
-            [['Fixed in place', 'Yes', 'Yes', 'No'], ['Cuts nearby teeth', 'No', 'Yes', 'No'], ['Protects jaw bone', 'Yes', 'No', 'No'], ['Chewing', 'Like natural', 'Good', 'Limited'], ['Lifespan', 'Long-term [confirm]', '[10–15] yrs', '[5–7] yrs']])
+            [['Fixed in place', 'Yes', 'Yes', 'No'], ['Cuts nearby teeth', 'No', 'Yes', 'No'], ['Protects jaw bone', 'Yes', 'No', 'No'], ['Chewing', 'Like natural', 'Good', 'Limited'], ['Lifespan', 'Long-term with care', 'Many years', 'Needs relining or replacing']])
 feats = ''.join(f'<div class="rv d{i % 3 + 1}"><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate([
-    ('Scan-based planning', 'Implant position mapped before surgery. [Confirm CBCT in-house.]'),
-    ('Gentle procedure', 'Local anaesthesia and a calm, unhurried studio. [Confirm sedation options.]'),
+    ('Scan-based planning', 'Implant position mapped on X-rays and scans before surgery.'),
+    ('Gentle procedure', 'Local anaesthesia and a calm, unhurried studio.'),
     ('Natural-looking crowns', 'Shade-matched to your own teeth.'),
     ('Aftercare plan', 'Review visits so your implant lasts.')]))
 im += f'''<section class="sec" style="padding-top:0"><div class="wrap">
 <div class="head rv"><h2>Planned with {g("precision")}</h2></div>
 <div class="feat">{feats}</div>
 </div></section>'''
-im += invest('Get my exact quote', 'From ₹[XX,XXX]', 'per implant · EMI from ₹[X,XXX] / month',
-             ['Final cost given in writing after your scan', 'Implant, abutment and crown included [confirm]', 'No hidden charges'],
-             'Hi, I want the cost and EMI options for dental implants.',
+im += invest('Get my exact quote', 'Priced after your scan', 'Written quote before treatment',
+             ['Final cost given in writing after your scan', 'What is included explained upfront', 'No hidden charges'],
+             'Hi, I want to know the cost of dental implants.',
              photo('d-xray', 'Dental X-ray used for implant planning', None, cls='ph zm', ratio='4/3'))
 im += final(f'Eat what you love {g("again")}.', IM_MSG, 'Book implant consult')
 
@@ -323,9 +314,9 @@ ticks = ['Several missing teeth', 'Worn-down or short teeth', 'Broken or old fil
 th = ''.join(f'<button class="tick" aria-pressed="false"><span class="bx">✓</span>{t}</button>' for t in ticks)
 fm = hero('FULL MOUTH REHABILITATION · COIMBATORE', f'Your whole smile, {g("rebuilt")}.',
           'One plan. One team. Comfort, bite and looks restored together.',
-          'Talk to Dr. Gowtham', FM_MSG, ['One written plan', 'Fixed quote', 'Staged payments'],
+          'Talk to Dr. Gowtham', FM_MSG, ['One written plan', 'Fixed quote', 'Step-by-step treatment'],
           photo('fmr', 'Dr. Gowtham R explaining a full smile plan with a jaw model', ('Digital smile design', 'Approve your new smile first'), pos='50% 30%'))
-fm += stats([('[XX]+', 'Full-mouth cases'), ('1', 'Planner for your whole mouth'), ('3D', 'Records and smile design'), ('EMI', '[Confirm partners]')])
+fm += stats([('1', 'Planner for your whole mouth'), ('3D', 'Records and smile design'), ('Written', 'Plan and quote'), ('Staged', 'Treatment in planned steps')])
 fm += f'''<section class="sec ivory"><div class="wrap split top" id="selfcheck">
 <div class="stack rv"><p class="eyebrow">SELF-CHECK</p><h2>Tick what you {g("live with")}</h2>
 <p class="p">Three or more usually means one complete plan works better, and costs less, than fixing teeth one by one.</p>
@@ -344,12 +335,12 @@ fm += journey('THE JOURNEY', f'Five steps, {g("one plan")}', 'Every stage is exp
 fm += f'''<section class="sec ivory"><div class="wrap split">
 {photo('hero', 'Portrait of Dr. Gowtham R', None, ratio='4/3.6', pos='50% 20%')}
 <div class="stack rv d1"><p class="quote" style="color:var(--ink)">“Full-mouth cases need one planner, not five separate fixes.”</p>
-<p class="eyebrow" style="margin:0">DR. GOWTHAM R · {CONFIG['quals']}</p>
-<div class="ba" data-ba><div class="after">After photo [add real case]</div><div class="before">Before photo [add real case]</div><div class="handle"></div><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" style="position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;height:100%"></div>
+<p class="eyebrow" style="margin:0">DR. GOWTHAM R · CHIEF DENTAL SURGEON &amp; ORTHODONTIST</p>
+<div class="btns">{btn_wa('Ask Dr. Gowtham on WhatsApp', FM_MSG)}</div>
 </div>
 </div></section>'''
 fm += invest('Ask for my plan', 'Custom plan, fixed quote', 'Written cost before treatment starts',
-             ['Staged payments across your treatment', 'EMI options [confirm partners]', 'Every step itemised, no surprises'],
+             ['Treatment in planned stages', 'Cost explained before each stage', 'Every step itemised, no surprises'],
              'Hi, I want to understand the cost of full mouth rehabilitation.', None, '')
 fm += final(f'Smile, chew and speak with {g("confidence")}.', FM_MSG, 'Book my consultation')
 
@@ -362,8 +353,8 @@ if not WIX:
     shutil.copytree(os.path.join(ROOT, 'images'), os.path.join(DIST, 'images'))
 out = [
     ('index.html', 'Braces & Faces – Dental & Aesthetic Studio, Coimbatore', 'Clear aligners, dental implants and full mouth rehabilitation in Coimbatore by Dr. Gowtham R. Book on WhatsApp.', 'Home', H_MSG, home),
-    ('clear-aligners.html', 'Clear Aligners in Coimbatore – Braces & Faces', 'Near-invisible clear aligners with a 3D smile preview, by Dr. Gowtham R in Coimbatore. EMI available.', 'Clear Aligners', AL_MSG, al),
-    ('dental-implants.html', 'Dental Implants in Coimbatore – Braces & Faces', 'Fixed dental implants planned on a scan, single tooth to full arch, in Coimbatore. EMI available.', 'Implants', IM_MSG, im),
+    ('clear-aligners.html', 'Clear Aligners in Coimbatore – Braces & Faces', 'Invisalign clear aligners, metal and ceramic braces by orthodontist Dr. Gowtham R, Singanallur, Coimbatore.', 'Clear Aligners', AL_MSG, al),
+    ('dental-implants.html', 'Dental Implants in Coimbatore – Braces & Faces', 'Fixed dental implants planned on a scan, single tooth to full arch, at Braces & Faces, Singanallur, Coimbatore.', 'Implants', IM_MSG, im),
     ('full-mouth-rehabilitation.html', 'Full Mouth Rehabilitation in Coimbatore – Braces & Faces', 'One planned journey to restore bite, comfort and looks. Full mouth rehabilitation by Dr. Gowtham R, Coimbatore.', 'Full Mouth Rehab', FM_MSG, fm),
 ]
 for fname, title, desc, active, msg, body in out:
