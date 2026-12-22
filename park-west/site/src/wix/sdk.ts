@@ -22,6 +22,7 @@ import { WIX_CLIENT_ID } from "./config";
 const STORAGE_KEY = `wix-session-${WIX_CLIENT_ID ?? "ambient"}`;
 
 function browserTokenStorage(): TokenStorage {
+  let memory: Tokens = EMPTY_TOKENS; // used at build time and when the browser blocks storage
   return {
     getTokens(): Tokens {
       if (typeof window !== "undefined") {
@@ -32,9 +33,10 @@ function browserTokenStorage(): TokenStorage {
           /* disabled/corrupt storage — fall through to empty */
         }
       }
-      return EMPTY_TOKENS;
+      return memory;
     },
     setTokens(tokens: Tokens): void {
+      memory = tokens;
       if (typeof window === "undefined") return;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
