@@ -1,0 +1,141 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T07:31:26Z"
+ },
+ "title": "Park-West Family Dentistry® website frames",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6118,
+   "title": "Home",
+   "is_interactive": true
+  },
+  "Treatments.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2686,
+   "title": "Treatments",
+   "is_interactive": true
+  },
+  "Implants.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 4084,
+   "title": "Treatment page (implants, used for all 8)",
+   "is_interactive": true
+  },
+  "Doctors.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 2890,
+   "title": "Doctors",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 3379,
+   "title": "About",
+   "is_interactive": true
+  },
+  "Contact.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 2418,
+   "title": "Contact and booking",
+   "is_interactive": true
+  },
+  "mHome.dc.html": {
+   "x": 0,
+   "y": 6638,
+   "w": 390,
+   "h": 7974,
+   "title": "Home · mobile",
+   "is_interactive": true
+  },
+  "mTreatments.dc.html": {
+   "x": 470,
+   "y": 6638,
+   "w": 390,
+   "h": 3759,
+   "title": "Treatments · mobile",
+   "is_interactive": true
+  },
+  "mImplants.dc.html": {
+   "x": 940,
+   "y": 6638,
+   "w": 390,
+   "h": 5594,
+   "title": "Treatment page (implants, used for all 8) · mobile",
+   "is_interactive": true
+  },
+  "mDoctors.dc.html": {
+   "x": 1410,
+   "y": 6638,
+   "w": 390,
+   "h": 3850,
+   "title": "Doctors · mobile",
+   "is_interactive": true
+  },
+  "mAbout.dc.html": {
+   "x": 1880,
+   "y": 6638,
+   "w": 390,
+   "h": 4491,
+   "title": "About · mobile",
+   "is_interactive": true
+  },
+  "mContact.dc.html": {
+   "x": 2350,
+   "y": 6638,
+   "w": 390,
+   "h": 4120,
+   "title": "Contact and booking · mobile",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Treatments.dc.html",
+  "Implants.dc.html",
+  "Doctors.dc.html",
+  "About.dc.html",
+  "Contact.dc.html",
+  "mHome.dc.html",
+  "mTreatments.dc.html",
+  "mImplants.dc.html",
+  "mDoctors.dc.html",
+  "mAbout.dc.html",
+  "mContact.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -320,
+   "text": "Desktop, 1440 px",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "t2": {
+   "x": 0,
+   "y": 6318,
+   "text": "Mobile, 390 px",
+   "kind": "title1",
+   "maxW": 2700
+  }
+ },
+ "designSystems": []
+}
