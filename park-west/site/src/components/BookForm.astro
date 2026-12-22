@@ -48,8 +48,8 @@ let initial: any = null; try { initial = await getForm(FORM_ID); } catch (e) { c
     if (s.closed) { form.replaceChildren(el("p", { class: "lead w" }, s.form?.disabledMessage || "Online requests are closed right now. Please call or use WhatsApp.")); return; }
     if (!s.form) { if (s.errors[FORM_ERROR]) form.replaceChildren(el("p", { class: "fld w" }, "The form could not load. Please call 93843 54888 or ", el("a", { href: box.dataset.wa! }, "message us on WhatsApp"), ".")); return; }
     if (!built) build(s.form);
-    for (const [k, r] of Object.entries(refs)) { const m = s.errors[k] ?? ""; r.err.textContent = m; r.ctl.forEach(c => m ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid")); }
-    top.textContent = s.errors[FORM_ERROR] ?? ""; btn.disabled = s.loading; btn.textContent = s.loading ? "Sending…" : (s.form.submitText || "Send request");
+    for (const [k, r] of Object.entries(refs)) { const m = (s.errors[k] ?? "").replace("Enter a first name.", "Enter your name.").replace("Check the box to continue.", "Tick this box so we can call you back."); r.err.textContent = m; r.ctl.forEach(c => m ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid")); }
+    const fe = s.errors[FORM_ERROR] ?? ""; top.textContent = /system error|failed|fetch|network/i.test(fe) ? "Your request did not go through. Please try again, or call 93843 54888." : fe; btn.disabled = s.loading; btn.textContent = s.loading ? "Sending…" : (s.form.submitText || "Send request");
   }
   form.addEventListener("submit", e => { e.preventDefault(); store.submit(e); });
   store.subscribe(draw); draw(); store.start();

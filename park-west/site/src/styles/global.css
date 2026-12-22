@@ -137,3 +137,9 @@ body{font-size:1.0625rem;}.ft{padding-bottom:96px}.logo img{width:172px}.hd-r .b
 @media(min-width:801px){.cards.three{grid-template-columns:repeat(3,1fr)}}
 .ph{overflow:hidden}
 @media(max-width:800px){.tbl .c3{min-width:0;font-size:.9875rem}.tbl .c3 :is(th,td){padding:12px 12px 12px 0}.tbl .c3 thead th{font-size:1.0625rem}.tbl .c3 tbody th{width:27%}}
+
+/* Error lines keep their space, so the Send button never moves under a click. */
+.fld .err:not([role]){display:block;min-height:1.5em;margin:0}.form{row-gap:10px}
+/* Wix's free-plan badge sits bottom right: keep the WhatsApp button and the phone bar clear of it. */
+.fab{bottom:92px}
+@media (max-width:800px){#wixheadless-banner-container{bottom:84px!important}}
