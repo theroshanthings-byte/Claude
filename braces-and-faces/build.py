@@ -120,7 +120,7 @@ def chrome():
 <div class="wrap ftr-bot"><span>© <span data-year>2026</span> Braces &amp; Faces, Coimbatore</span><nav aria-label="Legal"><a href="about.html">About</a><a href="services.html">Services</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></nav></div></footer>
 <a class="fwa" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{ic('wa')}<span class="fwa-tip">Chat with us</span></a>
 <div class="mbar"><a class="btn btn-line" href="tel:{T['tel']}">{ic('phone')}<span>Call</span></a><a class="btn btn-dark" data-wa target="_blank" rel="noopener">{ic('wa')}<span>Book on WhatsApp</span></a></div>'''
-    return {'header': header.replace('\n', ''), 'footer': footer.replace('\n', ''), 'wa': CONFIG['wa'], 'open': CONFIG['open'], 'close': CONFIG['close']}
+    return {'header': header, 'footer': footer, 'wa': CONFIG['wa'], 'open': CONFIG['open'], 'close': CONFIG['close']}
 
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%231E140D'/%3E%3Cpath d='M10 8c2.6-1.7 4.4 0 7 0s4.4-1.7 7 0c2.6 1.7 2.6 6 .9 9.5-.9 2.6-.9 7.8-2.6 9.5-1.7.9-2.6-5.2-5.3-5.2s-3.5 6.1-5.2 5.2C10 25.3 10 20.1 9.1 17.5 7.4 14 7.4 9.7 10 8z' fill='none' stroke='%23D9B45A' stroke-width='1.6'/%3E%3C/svg%3E"
 
@@ -683,7 +683,9 @@ def main():
     js = open(os.path.join(ROOT, 'src', 'app.js')).read()
     icons = open(os.path.join(ROOT, 'src', 'icons.svg')).read().strip()
     cfg = dict(chrome(), icons=icons)
-    open(os.path.join(DIST, 'assets', 'app.js'), 'w').write('window.BF=' + json.dumps(cfg, ensure_ascii=False, separators=(',', ':')) + ';\n' + js)
+    pre = f"window.BF={{wa:'{cfg['wa']}',open:'{cfg['open']}',close:'{cfg['close']}'}};\nBF.icons=`{icons}`;\nBF.header=`{cfg['header']}`;\nBF.footer=`{cfg['footer']}`;\n"
+    assert '`' not in icons + cfg['header'] + cfg['footer'] and '${' not in icons + cfg['header'] + cfg['footer']
+    open(os.path.join(DIST, 'assets', 'app.js'), 'w').write(pre + js)
     if not USE_WIX:
         shutil.copytree(os.path.join(ROOT, 'images', 'v4'), os.path.join(DIST, 'images', 'v4'))
     for slug, (hd, body, msg) in PAGES.items():
