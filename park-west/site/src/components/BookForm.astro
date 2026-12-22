@@ -1,6 +1,6 @@
 ---
 import { getForm } from "../wix/forms/forms"; import { C } from "../data/clinic";
-const FORM_ID = "190d05c6-4494-44f7-9ae1-be9dc90da705";
+const FORM_ID = "8d5f6ca0-2cd5-4bc0-8d8b-294d11e0d718";
 let initial: any = null; try { initial = await getForm(FORM_ID); } catch (e) { console.warn("[form] not loaded at build:", e); }
 ---
 <div id="bk" data-form={FORM_ID} data-wa={C.wa}><form class="form" novalidate><div class="skel" aria-label="Loading the form"></div></form></div>

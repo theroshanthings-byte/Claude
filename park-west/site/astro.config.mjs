@@ -3,7 +3,7 @@
 import { writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 
-const site = "https://headless-fyhqntmlgbr-eagaloid-1408.wix-site-host.com"; // change when the clinic's domain is connected
+const site = "https://headless-jkkvguvqsln-eagaloid-1408.wix-site-host.com"; // change when the clinic's domain is connected
 
 /** Writes sitemap.xml from the pages Astro built. */
 const sitemap = {

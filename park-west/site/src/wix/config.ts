@@ -8,7 +8,7 @@
 //                         (`WIX_CLIENT_ID`, what `wix env pull` writes): the CONTENT site's app — on a
 //                         migration preview the site being migrated, while wix.config.json names
 //                         only the deploy target.
-export const WIX_CLIENT_ID: string | null = "e34517f7-9486-4003-927e-381ccc078149";
+export const WIX_CLIENT_ID: string | null = "b1cbc3c5-58df-4582-a320-c73866ce7046";
 
 // Kept for projects deployed before the Members vertical moved onto the shared seam; the shipped
 // members code no longer reads it (ambient Astro uses the built-in /api/auth routes, manual mode
