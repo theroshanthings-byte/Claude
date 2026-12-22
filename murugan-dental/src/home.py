@@ -100,7 +100,7 @@ def build_home():
     </div>
     <div class="hero-doc">
       <div class="doc-ring"></div>
-      <img class="doc-img" src="{DOCTOR_IMG}/v1/fit/w_940,h_1330,q_90,enc_auto/dr-hemalathaa.png" alt="Dr. Hemalathaa, lead dentist at Murugan Dental Clinic, Tiruppur" width="514" height="725" fetchpriority="high">
+      <img class="doc-img" src="{DOCTOR_IMG}/v1/fit/w_820,h_1200,q_90,enc_auto/dr-hemalathaa.png" alt="Dr. Hemalathaa, lead dentist at Murugan Dental Clinic, Tiruppur" width="820" height="1200" fetchpriority="high">
       <div class="doc-name"><b>Dr. Hemalathaa</b><small>Lead Dentist</small></div>
       <div class="chip chip-1"><span class="ci">{ico('aligner')}</span><span>Invisalign &amp;<br>Smile Designing<small>Digitally planned</small></span></div>
       <div class="chip chip-2"><span class="ci">{ico('implant')}</span><span>Implants &amp;<br>Root Canals<small>Painless, precise</small></span></div>
@@ -149,7 +149,7 @@ def build_home():
   <div class="wrap doc-grid">
     <div class="doc-card" data-r="clip">
       <span class="sig-name">Dr. Hemalathaa<small>Lead Dentist</small></span>
-      <img src="{DOCTOR_IMG}/v1/fit/w_800,h_1130,q_90,enc_auto/dr-hemalathaa.png" alt="Portrait of Dr. Hemalathaa" width="514" height="725" loading="lazy">
+      <img src="{DOCTOR_IMG}/v1/fit/w_820,h_1200,q_90,enc_auto/dr-hemalathaa.png" alt="Portrait of Dr. Hemalathaa" width="820" height="1200" loading="lazy">
     </div>
     <div>
       <p class="eyebrow"><i></i>Meet your dentist</p>

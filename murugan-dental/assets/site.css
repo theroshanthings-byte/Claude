@@ -172,17 +172,17 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
 .doc-ring::before, .doc-ring::after { content: ""; position: absolute; inset: -6%; border-radius: 50%; border: 1px dashed rgba(0, 194, 184, .35); animation: spin 60s linear infinite; }
 .doc-ring::after { inset: 8%; border: 1px solid rgba(255, 255, 255, .08); animation-duration: 90s; animation-direction: reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.doc-img { position: relative; width: min(470px, 88%); z-index: 1; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .45)); }
-.doc-name { position: absolute; z-index: 3; left: 50%; bottom: 13%; transform: translateX(-50%); background: rgba(255, 255, 255, .96); color: var(--ink); padding: .8rem 1.2rem; border-radius: 18px; box-shadow: var(--shadow); white-space: nowrap; text-align: center; }
+.doc-img { position: relative; height: min(700px, calc(100svh - 190px)); width: auto; max-width: 100%; object-fit: contain; z-index: 1; -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); }
+.doc-name { position: absolute; z-index: 3; left: 50%; bottom: 6%; transform: translateX(-50%); background: rgba(255, 255, 255, .96); color: var(--ink); padding: .8rem 1.2rem; border-radius: 18px; box-shadow: var(--shadow); white-space: nowrap; text-align: center; }
 .doc-name b { display: block; font-size: 1.02rem; }
 .doc-name small { color: var(--teal); font-weight: 700; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
 .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: .7rem; background: rgba(10, 37, 64, .7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .12); color: #fff; padding: .7rem 1rem; border-radius: 16px; font-size: .84rem; font-weight: 600; line-height: 1.25; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); }
 .chip .ci { width: 36px; height: 36px; border-radius: 11px; background: var(--teal); display: grid; place-items: center; flex-shrink: 0; }
 .chip .ci .ico { width: 19px; height: 19px; }
 .chip small { display: block; color: #8DA5BC; font-weight: 500; font-size: .74rem; }
-.chip-1 { left: 0; top: 24%; }
-.chip-2 { right: 0; top: 40%; }
-.chip-3 { left: 4%; bottom: 26%; }
+.chip-1 { left: 0; top: 64%; }
+.chip-2 { right: 0; top: 74%; }
+.chip-3 { display: none; }
 
 /* Marquee */
 .marquee { background: var(--teal); color: #fff; overflow: hidden; padding: 1.05rem 0; position: relative; z-index: 2; }
@@ -236,7 +236,7 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
 .doc-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .doc-card { position: relative; border-radius: var(--r-lg); background: radial-gradient(circle at 50% 40%, #0E4A78, var(--ink) 70%); aspect-ratio: 4 / 4.6; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; isolation: isolate; }
 .doc-card::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; }
-.doc-card img { width: 86%; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+.doc-card img { height: 83%; width: auto; max-width: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
 .doc-card .sig-name { z-index: 2; position: absolute; left: 1.4rem; top: 1.4rem; font-family: var(--serif); font-style: italic; font-size: 2.4rem; color: rgba(255, 255, 255, .9); line-height: 1; }
 .doc-card .sig-name small { display: block; font-family: var(--sans); font-style: normal; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-2); margin-top: .5rem; font-weight: 700; }
 .creds { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 2rem 0; }
@@ -463,7 +463,7 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
 @media (max-width: 1100px) {
   .nav > a.hide-md { display: none; }
   .tx-grid { grid-template-columns: repeat(3, 1fr); }
-  .chip-2 { right: -2%; }
+  .chip-2 { right: -1%; }
 }
 @media (max-width: 980px) {
   .nav, .hdr-call span { display: none; }
@@ -471,7 +471,8 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
   .hero-in, .lp-in, .doc-grid, .book-grid, .faq-grid, .visit-grid, .rv-wrap, .cta-band, .benefit-grid, .cost-grid, .sec-head.split { grid-template-columns: 1fr; }
   .hero-in { min-height: 0; gap: 0; }
   .hero-copy { padding-bottom: 2rem; }
-  .hero-doc { min-height: 520px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .hero-doc { min-height: 0; max-width: 520px; width: 100%; margin: 0 auto; }
+  .doc-img { height: auto; width: min(420px, 86%); }
   .lp-art { max-width: 420px; margin: 0 auto; }
   .sig:nth-child(n) { grid-column: span 12; min-height: 360px; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -501,11 +502,15 @@ body.menu-open .hdr::before { background: transparent; box-shadow: none; backdro
   .lp-hero { padding-top: calc(72px + 2.5rem); }
   .hdr-cta .btn { display: none; }
   .hero-ctas .btn { flex: 1 1 100%; }
-  .hero-doc { min-height: 440px; }
+  .hero-doc { min-height: 0; }
+  .doc-img { height: auto; width: min(330px, 84%); }
+  .doc-card img { height: 76%; }
+  .doc-card .sig-name { font-size: 2rem; }
+  .doc-name { bottom: 3%; padding: .6rem 1rem; }
   .chip { font-size: .74rem; padding: .55rem .75rem; gap: .5rem; }
   .chip .ci { width: 30px; height: 30px; }
-  .chip-1 { top: 12%; left: -2%; }
-  .chip-2 { top: 34%; right: -2%; }
+  .chip-1 { top: 60%; left: -2%; }
+  .chip-2 { top: 69%; right: -2%; }
   .chip-3 { display: none; }
   .tx-grid, .why-grid, .ideal, .related, .themes, .steri, .factors, .creds { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }

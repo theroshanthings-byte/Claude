@@ -4,7 +4,7 @@ import json
 PHONE = "+917904279585"
 PHONE_TXT = "+91 79042 79585"
 WA = "917904279585"
-DOCTOR_IMG = "https://static.wixstatic.com/media/070915_2e59a744624041708b67bde8ed90271f~mv2.png"
+DOCTOR_IMG = "https://static.wixstatic.com/media/070915_45fb9fba5ef64b279dab853c26346d57~mv2.png"
 LOGO_IMG = "https://static.wixstatic.com/media/070915_9e1d5c0195e94f709a48d5108fc272da~mv2.png"
 FAVICON = "https://static.wixstatic.com/media/070915_252dcbfa76044938b3badd9bd34b1f47~mv2.png"
 MAPS = "https://www.google.com/maps?cid=15274262004874429888"
