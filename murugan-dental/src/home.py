@@ -1,5 +1,6 @@
 from parts import *
 from art import ART
+from physician import physician_section
 
 HOME_FAQ = [
     ("Is root canal treatment painful?", "Modern root canal treatment is done under local anaesthesia and feels much like getting a filling. Most patients are surprised at how comfortable it is. “Painless treatment” is the thing our patients mention most often in their Google reviews."),
@@ -165,6 +166,8 @@ def build_home():
     </div>
   </div>
 </section>
+
+{physician_section()}
 
 <section class="sec dark">
   <div class="wrap">

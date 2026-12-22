@@ -102,7 +102,7 @@ def head(title, desc, canonical, extra_ld=None, og_img=DOCTOR_IMG):
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "22:00"},
         ],
         "hasMap": MAPS,
-        "employee": {"@type": "Person", "name": "Dr. Hemalathaa", "jobTitle": "Lead Dentist"},
+        "employee": [{"@type": "Person", "name": "Dr. Hemalathaa", "jobTitle": "Lead Dentist"}, {"@type": "Person", "name": "Dr. J. Sakthi Murugan", "jobTitle": "Physician", "hasCredential": ["MD Physician (UKR)", "CPCDM", "PGDOM", "PGDCC", "CPE"]}],
     }]
     if extra_ld:
         ld.extend(extra_ld)

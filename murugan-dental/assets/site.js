@@ -133,6 +133,45 @@
     });
   });
 
+  /* ---------- Physician safety-check tabs ---------- */
+  (function () {
+    var box = document.querySelector('.phys-check');
+    if (!box) return;
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var ring = box.querySelector('.pch-p');
+    function fillRing() { if (ring) { ring.style.setProperty('--rp', 119.4); requestAnimationFrame(function () { requestAnimationFrame(function () { ring.style.setProperty('--rp', 0); }); }); } }
+    function show(t, focus) {
+      tabs.forEach(function (b) {
+        var on = b === t;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(b.getAttribute('aria-controls'));
+        p.hidden = !on;
+        if (on && window.gsap && !reduce) {
+          gsap.fromTo(p.querySelectorAll('li'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: .55, stagger: .08, ease: 'power3.out' });
+          gsap.fromTo(p.querySelectorAll('.pc-ok'), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .5, stagger: .08, delay: .25, ease: 'back.out(2)' });
+        }
+      });
+      if (focus) t.focus();
+      fillRing();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (k === 'Home') n = tabs[0];
+        else if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); show(n, true); }
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { fillRing(); io.disconnect(); } }); }, { threshold: .4 });
+      io.observe(box);
+    } else fillRing();
+  })();
+
   /* ---------- Booking form -> WhatsApp ---------- */
   function preselect(v) {
     var sel = document.getElementById('f-tx');
@@ -333,6 +372,27 @@
     var len = p.getTotalLength ? p.getTotalLength() : 400;
     gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2, ease: 'power2.inOut', scrollTrigger: { trigger: p.closest('svg'), start: 'top 85%' } });
   });
+
+  /* Physician visual */
+  if (document.querySelector('.phys-visual')) {
+    var pv = gsap.timeline({ scrollTrigger: { trigger: '.phys-visual', start: 'top 75%' } });
+    pv.from('.phys-orb', { scale: .5, opacity: 0, duration: 1.3, ease: 'expo.out' })
+      .from('.phys-img', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.15)
+      .from('.phys-monitor', { x: -40, opacity: 0, duration: .9, ease: 'power4.out' }, 0.5)
+      .from('.phys-chip', { scale: .6, opacity: 0, duration: .8, stagger: .12, ease: 'back.out(1.8)' }, 0.65)
+      .from('.phys-name', { y: 30, opacity: 0, duration: .8, ease: 'back.out(1.6)' }, 0.8)
+      .from('.phys-cross', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.7)' }, 0.7);
+    gsap.utils.toArray('.phys-chip, .phys-monitor').forEach(function (c, i) { gsap.to(c, { y: i % 2 ? 9 : -9, duration: 3.2 + i * .5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2 }); });
+    gsap.to('.phys-img', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.phys', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (fine) {
+      var vis = document.querySelector('.phys-visual');
+      vis.addEventListener('mousemove', function (e) {
+        var r = vis.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        gsap.to('.phys-chip, .phys-monitor, .phys-cross', { x: x * 22, y: y * 16, duration: 1, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to('.phys-orb', { x: x * -14, y: y * -10, duration: 1.2, ease: 'power3.out' });
+      });
+    }
+  }
 
   /* Big footer word */
   gsap.from('.ftr-big', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.ftr-big', start: 'top 98%' } });
