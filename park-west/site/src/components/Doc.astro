@@ -1,0 +1,6 @@
+---
+// Dr. Abhishek's cut-out photos. Files: /img/dr-<k>.webp and /img/dr-<k>-s.webp (half size).
+import dims from "../data/photos.json";
+const { k, alt, sizes, cls = "", eager = false, par } = Astro.props; const [w, h] = (dims as any)[k];
+---
+<img class={cls} src={`/img/dr-${k}.webp`} srcset={`/img/dr-${k}-s.webp ${Math.round(w / 2)}w, /img/dr-${k}.webp ${w}w`} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" data-par={par} />

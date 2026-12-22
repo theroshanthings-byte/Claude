@@ -1,0 +1,5 @@
+---
+import Stars from "./Stars.astro"; import Icon from "./Icon.astro"; import Doc from "./Doc.astro"; import { C } from "../data/clinic";
+---
+<section class="led"><div class="wrap"><div class="led-in"><Doc k="pockets" sizes="(max-width:800px) 78vw, 380px" alt="Dr. Abhishek John Samuel, dentist" />
+  <div class="led-t rv"><h2>A clinic led by an <em class="ac">MDS</em> dentist</h2><p class="lead">{C.dr} holds a BDS and an MDS in Conservative Dentistry & Endodontics, Reg. No. {C.drReg}.</p><Stars /><a class="lnk" href="/dr-abhishek-john-samuel">Read his profile <Icon n="arrow" s={18} /></a></div></div></div></section>

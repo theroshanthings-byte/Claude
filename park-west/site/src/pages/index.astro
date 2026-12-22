@@ -1,5 +1,5 @@
 ---
-import Base from "../components/Base.astro"; import Icon from "../components/Icon.astro"; import Finder from "../components/Finder.astro"; import Story from "../components/Story.astro"; import BA from "../components/BA.astro"; import Stages from "../components/Stages.astro"; import Faq from "../components/Faq.astro"; import Loc from "../components/Loc.astro"; import Cta from "../components/Cta.astro";
+import Base from "../components/Base.astro"; import Icon from "../components/Icon.astro"; import Finder from "../components/Finder.astro"; import Story from "../components/Story.astro"; import BA from "../components/BA.astro"; import Stages from "../components/Stages.astro"; import Faq from "../components/Faq.astro"; import Loc from "../components/Loc.astro"; import Cta from "../components/Cta.astro"; import Doc from "../components/Doc.astro"; import Stars from "../components/Stars.astro"; import Reviews from "../components/Reviews.astro";
 import { C } from "../data/clinic"; import { SERVICES, bySlug } from "../data/services"; import { FAQS, GUIDES } from "../data/guides"; import { ART } from "../lib/art";
 const TOP = ["dental-implants", "root-canal-treatment", "clear-aligners", "dental-braces", "dental-crowns", "veneers", "teeth-whitening", "kids-dentistry", "gum-care"].map(bySlug);
 const faqs = [FAQS[0][1][0], FAQS[1][1][0], FAQS[1][1][1], FAQS[2][1][0], FAQS[0][1][3]];
@@ -8,9 +8,9 @@ const faqs = [FAQS[0][1][0], FAQS[1][1][0], FAQS[1][1][1], FAQS[2][1][0], FAQS[0
   <section class="hero" data-hero><div class="wrap hero-in">
     <div class="hero-t"><h1>Your family dentist in Saibaba Colony, <em class="ac">Coimbatore</em></h1>
       <p class="lead">From a child’s first check-up to implants and root canals. You hear what we found and what your options are before anything starts.</p>
-      <div class="row"><a class="btn" href="/book">Book your consultation</a><a class="btn out hw" href={C.wa}><Icon n="wa" />WhatsApp us</a></div></div>
+      <div class="row"><a class="btn" href="/book">Book your consultation</a><a class="btn out hw" href={C.wa}><Icon n="wa" />WhatsApp us</a></div><Stars /></div>
     <div class="hero-v"><svg class="arcs" aria-hidden="true" viewBox="0 0 900 900" fill="none" stroke="#fff" stroke-linecap="round"><path d="M60 330C110 640 280 800 450 800S790 640 840 330" stroke-width="64" pathLength="1"/><path d="M190 300C225 510 330 640 450 640S675 510 710 300" stroke-width="40" pathLength="1"/><path d="M-70 380C-20 760 220 960 450 960S920 760 970 380" stroke-width="22" pathLength="1"/></svg>
-      <img class="hero-doc" src="/img/doc1.webp" srcset="/img/doc1-s.webp 620w, /img/doc1.webp 1080w" sizes="(max-width:800px) 100vw, 860px" width="1080" height="920" alt="Dr. Abhishek John Samuel, dentist at Park-West Family Dentistry®" fetchpriority="high" />
+      <Doc cls="hero-doc" k="pockets" sizes="(max-width:800px) 76vw, 560px" alt="Dr. Abhishek John Samuel, dentist at Park-West Family Dentistry®" eager />
       <a class="nameplate" href="/dr-abhishek-john-samuel"><b>{C.dr}</b>MDS, Endodontics</a></div>
   </div></section>
   <div class="wrap facts"><p><b>{C.drDeg}</b><span>{C.dr}, Reg. No. {C.drReg}</span></p><p><b>{C.area}</b><span>Next to ICICI Bank, 7th Cross</span></p><p><b>{C.days}</b><span>Morning and evening</span></p><a class="lnk" href={C.map} target="_blank" rel="noopener"><Icon n="pin" />Directions</a></div>
@@ -23,6 +23,8 @@ const faqs = [FAQS[0][1][0], FAQS[1][1][0], FAQS[1][1][1], FAQS[2][1][0], FAQS[0
     <div class="duo"><div class="rv"><h3>Aligners, tray by tray</h3><p>Each tray moves the teeth a little closer to the plan.</p><Stages /></div><div class="rv"><h3>An implant, seen two ways</h3><p>What you see in the mirror, and what holds it in the bone.</p><BA scenes={["implant-smile", "implant-inside"]} /></div></div>
     <p style="margin-top:24px"><a class="lnk" href="/before-after">Compare whitening and veneers too <Icon n="arrow" s={18} /></a></p></div></section>
 
+  <Reviews />
+
   <section class="sec mist"><div class="wrap"><div class="head rv"><h2>Every service, in <em class="ac">one</em> place</h2></div>
     <div class="list"><ul>{TOP.map(s => <li><a href={"/" + s.slug} data-art={s.slug}><b>{s.name}</b><span>{s.short}</span><Icon n="arrow" s={22} /></a></li>)}</ul>
       <div class="list-v"><div data-list-art data-k="dental-implants" set:html={ART.implant()} /><p data-list-txt>{SERVICES[0].short}</p></div></div>
@@ -30,7 +32,7 @@ const faqs = [FAQS[0][1][0], FAQS[1][1][0], FAQS[1][1][1], FAQS[2][1][0], FAQS[0
 
   <section class="sec"><div class="wrap"><p class="say" data-words>“Our highest priority is providing the very best international-standard dental care, but at the same time, creating a pleasant and relaxing dental experience.”</p><p class="note" style="margin-top:28px">From the clinic’s welcome note</p></div></section>
 
-  <section class="doc"><div class="wrap"><div class="doc-v"><img src="/img/doc2.webp" srcset="/img/doc2-s.webp 620w, /img/doc2.webp 1080w" sizes="(max-width:800px) 112vw, 760px" width="1080" height="920" alt="Dr. Abhishek John Samuel explaining with his hand raised" loading="lazy" /></div>
+  <section class="doc"><div class="wrap"><div class="doc-v"><Doc k="model" sizes="(max-width:800px) 100vw, 640px" alt="Dr. Abhishek John Samuel pointing to a tooth on a model of the jaw" /></div>
     <div class="doc-t rv"><h2>Meet Dr. Abhishek John <em class="ac">Samuel</em></h2><p class="lead">His postgraduate degree is in saving teeth: conservative dentistry and endodontics, the field that includes root canal treatment.</p>
       <dl class="cred"><div><dt>Degrees</dt><dd>{C.drDeg}</dd></div><div><dt>Registration</dt><dd>No. {C.drReg}</dd></div></dl><a class="lnk" href="/dr-abhishek-john-samuel">Read his profile <Icon n="arrow" s={18} /></a></div></div></section>
 

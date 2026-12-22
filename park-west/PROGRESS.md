@@ -18,6 +18,9 @@ Status (22 Dec 2026): built and live on the free Wix address. Not connected to w
 - The first Wix site was created half-finished (error 428) and answered 504 on every page, so a new site was made.
 - No details of any second doctor, as asked.
 - Before/after sliders are drawings, labelled as drawings. No patient photos without consent from the clinic.
+- Doctor photos: five poses cut from the 20 supplied thumbnails, enlarged 2x on this machine, colour-corrected and lightly retouched. Face shape and skin tone are not changed.
+- No patient quotes (review text was not available) and no "painless" topic, although Google lists it, because the brief bans that claim.
+- No star-rating schema: Google does not allow a business to mark up its own reviews.
 - Alerts: Wix's built-in alert emails the site owner. A second automation emails the clinic.
 - The Wix free-plan badge stays visible; the WhatsApp button and phone bar are moved clear of it.
 
@@ -29,9 +32,10 @@ Status (22 Dec 2026): built and live on the free Wix address. Not connected to w
 ## Waiting on the clinic (nothing invented on the site)
 | Item | State |
 |---|---|
-| Hours | TO CONFIRM. Site shows 9:30-1:30 and 4:30-7:30. The clinic's own site says 10-7, Practo says 9-2 and 4:30-7 |
+| Hours | TO CONFIRM. Site shows 9:30-1:30 and 4:30-7:30. Google says mornings from 9 to 2 or 2:30, evenings from 5 to 6:30, 7 or 7:30 depending on the day, and no Wednesday evening. The clinic's own site says 10-7, Practo says 9-2 and 4:30-7 |
+| Phone | TO CONFIRM. Site shows 93843 54888. The Google profile shows 98947 51309 |
 | Phone | 93843 54888 used. Older numbers still appear on the clinic's current site |
-| Google rating and review link | Not verified, left off |
+| Google rating | DONE. Read from the Google profile on 22 December 2026: 4.9, 348 reviews (327/17/2/0/2 from five to one star). Not live-synced: update `google` in `site/src/data/clinic.ts` and the share image `og.jpg` together |
 | "Since 2009", ISO 9001:2015 | Not verified, left off |
 | Doctor's years of experience | Sources conflict, left off |
 | Parking and access | Unknown, left off |

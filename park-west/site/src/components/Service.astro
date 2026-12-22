@@ -1,5 +1,5 @@
 ---
-import Base from "./Base.astro"; import Icon from "./Icon.astro"; import Crumb from "./Crumb.astro"; import Acc from "./Acc.astro"; import BA from "./BA.astro"; import Stages from "./Stages.astro"; import Story from "./Story.astro"; import Faq from "./Faq.astro"; import Cta from "./Cta.astro";
+import Base from "./Base.astro"; import Icon from "./Icon.astro"; import Crumb from "./Crumb.astro"; import Acc from "./Acc.astro"; import BA from "./BA.astro"; import Stages from "./Stages.astro"; import Story from "./Story.astro"; import Faq from "./Faq.astro"; import Cta from "./Cta.astro"; import Stars from "./Stars.astro"; import Led from "./Led.astro";
 import { SERVICES, bySlug } from "../data/services"; import { GUIDES } from "../data/guides"; import { ART } from "../lib/art"; import { C, waFor } from "../data/clinic";
 const s = bySlug(Astro.props.slug);
 const book = "/book?t=" + encodeURIComponent(s.form), wa = waFor(s.name.toLowerCase().replace("invisalign", "Invisalign"));
@@ -11,7 +11,7 @@ const schema = [
   { "@type": "FAQPage", mainEntity: s.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base title={s.title} desc={s.meta} schema={schema} book={book} crumbs={[["Services", "/services"], [s.name, "/" + s.slug]]}>
-  <section class="ph"><div class="wrap ph-in"><div class="ph-t"><Crumb items={[["Services", "/services"], [s.name, ""]]} /><h1><Acc h={s.h1} /></h1><p class="lead">{s.lead}</p><div class="row"><a class="btn" href={book}>Book a consultation</a><a class="btn out" href={wa}><Icon n="wa" />Ask on WhatsApp</a></div></div><div class="ph-v" set:html={ART[s.art](true)} /></div></section>
+  <section class="ph"><div class="wrap ph-in"><div class="ph-t"><Crumb items={[["Services", "/services"], [s.name, ""]]} /><h1><Acc h={s.h1} /></h1><p class="lead">{s.lead}</p><div class="row"><a class="btn" href={book}>Book a consultation</a><a class="btn out" href={wa}><Icon n="wa" />Ask on WhatsApp</a></div><Stars /></div><div class="ph-v" set:html={ART[s.art](true)} /></div></section>
   <nav class="jump" aria-label="On this page"><div class="wrap"><ul><li><a href="#what">What it is</a></li><li><a href="#who">Who it’s for</a></li>{has && <li><a href="#see">See it</a></li>}<li><a href="#steps">Step by step</a></li><li><a href="#after">Recovery</a></li><li><a href="#faq">Questions</a></li></ul></div></nav>
   <div class="sec" style="padding-bottom:0"><div class="wrap">
     <section class="two" id="what"><h2 class="rv">What it is</h2><div class="prose rv"><p class="big">{s.what[0]}</p><p>{s.what[1]}</p></div></section>
@@ -24,7 +24,8 @@ const schema = [
       {(demo[s.slug] ?? []).map((d: string) => <div class="rv"><BA scenes={[d]} /></div>)}</div></div></section>}
   <section class:list={["sec", "mist"]} style={has ? "" : "margin-top:var(--sec)"} id="steps"><div class="wrap two"><div class="rv"><h2>Step by step</h2><p class="lead" style="margin-top:14px">The usual order. Yours may be shorter or longer.</p></div><ol class="tl">{s.steps.map(([t, d]) => <li class="rv"><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
   <section class="sec" id="after"><div class="wrap two"><h2 class="rv">Recovery and care</h2><div class="rv"><ul class="ticks">{s.recovery.map(w => <li><Icon n="check" s={22} />{w}</li>)}</ul><div class="warn mist" style="background:var(--mist)"><b>When to contact us</b><p>{s.call}</p><p><a class="lnk" href={"tel:" + C.tel}><Icon n="phone" s={18} />{C.phone}</a></p></div></div></div></section>
-  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faqs"><h2 class="rv">Questions people <em class="ac">ask</em></h2><Faq items={s.faqs} /></div></section>
+  <Led />
+  <section class="sec" id="faq"><div class="wrap faqs"><h2 class="rv">Questions people <em class="ac">ask</em></h2><Faq items={s.faqs} /></div></section>
   <section class="sec mist"><div class="wrap"><div class="head"><h2>Related services</h2></div><div class="cards three">{s.related.map(r => bySlug(r)).map(r => <a class="card" href={"/" + r.slug}><span class="v" set:html={ART[r.art]()} /><b>{r.name}</b><span>{r.short}</span></a>)}</div>{guides.length > 0 && <p style="margin-top:36px" class="row">{guides.map(g => <a class="lnk" href={"/guides/" + g.slug}>Guide: {g.h1.join(" ").replace(" ?", "?")}</a>)}</p>}</div></section>
   <Cta book={book} wa={wa} />
 </Base>

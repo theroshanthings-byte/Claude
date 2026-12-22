@@ -1,0 +1,6 @@
+---
+// Google rating, linked to the source. lt = on dark backgrounds.
+import { C } from "../data/clinic";
+const { lt = false, big = false } = Astro.props; const g = C.google;
+---
+<a class:list={["gr", { lt, big }]} href={g.url} target="_blank" rel="noopener"><b>{g.rating}<span class="vh"> out of 5 stars, </span></b><span class="st" aria-hidden="true" style={`--p:${g.rating / 5 * 100}%`}></span><span class="gt">{g.count} Google reviews</span></a>

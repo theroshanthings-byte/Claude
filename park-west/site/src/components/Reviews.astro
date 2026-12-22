@@ -1,0 +1,14 @@
+---
+import Stars from "./Stars.astro"; import Icon from "./Icon.astro"; import { C } from "../data/clinic";
+const g = C.google, pct = Math.floor(g.stars[0] / g.count * 100);
+---
+<section class="rev"><div class="wrap">
+  <div class="rev-a rv"><h2>Rated {g.rating} on Google from <em class="ac lt">{g.count}</em> reviews</h2>
+    <p>{g.stars[0]} of them ({pct}%) are five stars.</p>
+    <div class="row"><a class="btn mint" href={g.url} target="_blank" rel="noopener">Read the reviews</a><a class="btn ghost" href={g.write} target="_blank" rel="noopener">Write a review</a></div></div>
+  <div class="rev-b rv">
+    <ul class="bars" aria-label="Google reviews by star rating">{g.stars.map((n, i) => <li><span>{5 - i} star</span><i aria-hidden="true"><i style={`--w:${n / g.count * 100}%`}></i></i><b>{n}</b></li>)}</ul>
+    <h3>Topics reviewers mention</h3>
+    <ul class="tps">{g.topics.map(([t, n, h]) => <li><a href={h}>{t}<b>{n}</b></a></li>)}</ul>
+    <p class="src">From the clinic’s Google profile, {g.asOf}. Numbers beside each topic are the reviews that mention it.</p></div>
+</div></section>
