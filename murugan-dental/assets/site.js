@@ -377,13 +377,13 @@
   if (document.querySelector('.phys-visual')) {
     var pv = gsap.timeline({ scrollTrigger: { trigger: '.phys-visual', start: 'top 75%' } });
     pv.from('.phys-orb', { scale: .5, opacity: 0, duration: 1.3, ease: 'expo.out' })
-      .from('.phys-img', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.15)
+      .from('.phys-img', { yPercent: 12, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.15)
       .from('.phys-monitor', { x: -40, opacity: 0, duration: .9, ease: 'power4.out' }, 0.5)
       .from('.phys-chip', { scale: .6, opacity: 0, duration: .8, stagger: .12, ease: 'back.out(1.8)' }, 0.65)
       .from('.phys-name', { y: 30, opacity: 0, duration: .8, ease: 'back.out(1.6)' }, 0.8)
       .from('.phys-cross', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.7)' }, 0.7);
     gsap.utils.toArray('.phys-chip, .phys-monitor').forEach(function (c, i) { gsap.to(c, { y: i % 2 ? 9 : -9, duration: 3.2 + i * .5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2 }); });
-    gsap.to('.phys-img', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.phys', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to('.phys-orb', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.phys', start: 'top bottom', end: 'bottom top', scrub: true } });
     if (fine) {
       var vis = document.querySelector('.phys-visual');
       vis.addEventListener('mousemove', function (e) {

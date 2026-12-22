@@ -54,17 +54,19 @@ def physician_section():
   <div class="phys-bg" aria-hidden="true"></div>
   <div class="wrap phys-grid">
     <div class="phys-visual" data-r="scale">
-      <div class="phys-orb" aria-hidden="true"></div>
-      <div class="phys-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-      <svg class="phys-cross" viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6h16v16h16v16H38v16H22V38H6V22h16z"/></svg>
-      <img class="phys-img" src="{PHYS_IMG}/v1/fit/w_900,h_1020,q_90,enc_auto/dr-sakthi-murugan.png" alt="Dr. J. Sakthi Murugan, diabetologist and physician at Murugan Clinic, Tiruppur" width="800" height="902" loading="lazy">
+      <div class="phys-card">
+        <div class="phys-orb" aria-hidden="true"></div>
+        <div class="phys-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <svg class="phys-cross" viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6h16v16h16v16H38v16H22V38H6V22h16z"/></svg>
+        <img class="phys-img" src="{PHYS_IMG}/v1/fit/w_900,h_1020,q_90,enc_auto/dr-sakthi-murugan.png" alt="Dr. J. Sakthi Murugan, diabetologist and physician at Murugan Clinic, Tiruppur" width="800" height="902" loading="lazy">
+        <div class="phys-name"><b>Dr. J. Sakthi Murugan</b><small>MD Physician · Diabetes Care</small></div>
+      </div>
       <div class="phys-monitor" aria-hidden="true">
         <div class="pm-top"><span class="pm-dot"></span>Vitals<b>Monitored</b></div>
         {ecg_svg()}
       </div>
       <div class="phys-chip pc-1">{ico('drop')}<span>Blood sugar<small>Tracked over time</small></span></div>
       <div class="phys-chip pc-2">{ico('heart')}<span>Blood pressure<small>Checked every visit</small></span></div>
-      <div class="phys-name"><b>Dr. J. Sakthi Murugan</b><small>MD Physician · Diabetes Care</small></div>
     </div>
     <div class="phys-copy">
       <p class="eyebrow"><i></i>Diabetes &amp; General Medicine</p>
