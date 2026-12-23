@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import Head from "./Head.astro"; import Icon from "./Icon.astro";
+import Head from "./Head.astro"; import Icon from "./Icon.astro"; import Hours from "./Hours.astro";
 import { C } from "../data/clinic"; import { SERVICES, GROUPS } from "../data/services"; import { ART } from "../lib/art";
 const { book = "/book", ground = "wall", ...head } = Astro.props;
 const here = Astro.url.pathname.replace(/\/+$/, "") || "/";
@@ -50,7 +50,7 @@ const NAV = [["Before and after", "/before-after"], ["Dr. Abhishek", "/dr-abhish
     <div class="ft-top">
       <div><img src="/img/logo-full-dark.webp" alt="Park-West Family Dentistry®, smile.empowered" width="420" height="420" loading="lazy" class="ft-logo" /></div>
       <div><p class="ft-h">Visit</p><address>{C.street},<br />{C.area}, {C.city},<br />{C.state} {C.pin}</address><a href={C.map} target="_blank" rel="noopener">Get directions</a></div>
-      <div><p class="ft-h">Hours</p><p>{C.days}<br />{C.hours.map(h => <>{h[1]}<br /></>)}{C.closed}</p><p class="dim">Please call before you travel.</p></div>
+      <div><p class="ft-h">Hours</p><Hours /><p class="dim">Please call before you travel.</p></div>
       <div><p class="ft-h">Contact</p><a href={"tel:" + C.tel}>{C.phone}</a><a href={C.wa}>WhatsApp</a><a href={"mailto:" + C.email}>{C.email}</a><a href={C.ig} target="_blank" rel="noopener">Instagram</a><a href={C.fb} target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="ft-svc">

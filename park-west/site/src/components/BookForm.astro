@@ -3,7 +3,7 @@ import { getForm } from "../wix/forms/forms"; import { C } from "../data/clinic"
 const FORM_ID = "8d5f6ca0-2cd5-4bc0-8d8b-294d11e0d718";
 let initial: any = null; try { initial = await getForm(FORM_ID); } catch (e) { console.warn("[form] not loaded at build:", e); }
 ---
-<div id="bk" data-form={FORM_ID} data-wa={C.wa}><form class="form" novalidate><div class="skel" aria-label="Loading the form"></div></form></div>
+<div id="bk" data-form={FORM_ID} data-wa={C.wa} data-eve={C.week.filter(([, w]) => w.length > 1).map(([d]) => d).join()} data-open={C.week.map(([d]) => d).join()}><form class="form" novalidate><div class="skel" aria-label="Loading the form"></div></form></div>
 <noscript><p>Please call <a href={"tel:" + C.tel}>{C.phone}</a> or use <a href={C.wa}>WhatsApp</a> to book.</p></noscript>
 <script type="application/json" id="bk-i" is:inline set:html={JSON.stringify(initial).replace(/</g, "\\u003c")} />
 <script>
@@ -52,5 +52,14 @@ let initial: any = null; try { initial = await getForm(FORM_ID); } catch (e) { c
     const fe = s.errors[FORM_ERROR] ?? ""; top.textContent = /system error|failed|fetch|network/i.test(fe) ? "Your request did not go through. Please try again, or call 93843 54888." : fe; btn.disabled = s.loading; btn.textContent = s.loading ? "Sending…" : (s.form.submitText || "Send request");
   }
   form.addEventListener("submit", e => { e.preventDefault(); store.submit(e); });
+  // Says so, without blocking, when the chosen day has no such hours.
+  form.addEventListener("change", () => {
+    const d = form.querySelector<HTMLInputElement>('input[type="date"]'); if (!d) return;
+    let h = form.querySelector<HTMLElement>(".hint"); if (!h) { h = el("p", { class: "hint", role: "status" }); d.after(h); }
+    const day = d.value ? new Date(d.value + "T12:00").toLocaleDateString("en-GB", { weekday: "long" }) : "";
+    const eve = /evening/i.test(form.querySelector('input[type="radio"]:checked')?.parentElement?.textContent ?? "");
+    const has = (k: string) => (box.dataset[k] ?? "").split(",").includes(day);
+    h.textContent = !day ? "" : !has("open") ? `We are closed on ${day}. Please pick another day.` : eve && !has("eve") ? `There are no evening hours on ${day}. Please pick morning or another day.` : "";
+  });
   store.subscribe(draw); draw(); store.start();
 </script>

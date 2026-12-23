@@ -1,9 +1,9 @@
 ---
-import { C } from "../data/clinic";
+import Hours from "./Hours.astro"; import { C } from "../data/clinic";
 ---
 <div class="loc">
   <div class="rv"><h2 style="margin-bottom:28px">Find us in <em class="ac">Saibaba Colony</em></h2>
-    <dl class="kv"><div><dt>Address</dt><dd>{C.street}, {C.area}, {C.city} {C.pin}</dd></div><div><dt>Hours</dt><dd>{C.days}<br />{C.hours.map(h => <>{h[1]}<br /></>)}{C.closed}</dd></div><div><dt>Access</dt><dd>Wheelchair-accessible seating</dd></div><div><dt>Phone</dt><dd><a href={"tel:" + C.tel}>{C.phone}</a></dd></div><div><dt>Email</dt><dd><a href={"mailto:" + C.email}>{C.email}</a></dd></div></dl>
+    <dl class="kv"><div><dt>Address</dt><dd>{C.street}, {C.area}, {C.city} {C.pin}</dd></div><div><dt>Hours</dt><dd><Hours /></dd></div><div><dt>Access</dt><dd>Wheelchair-accessible seating</dd></div><div><dt>Phone</dt><dd><a href={"tel:" + C.tel}>{C.phone}</a></dd></div><div><dt>Email</dt><dd><a href={"mailto:" + C.email}>{C.email}</a></dd></div></dl>
     <a class="lnk" style="margin-top:12px" href={C.map} target="_blank" rel="noopener">Get directions in Google Maps</a></div>
   <div class="map rv"><svg class="m" aria-hidden="true" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice"><rect x="430" y="50" width="190" height="130" rx="10" fill="#C3DDCF"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-20 370 720 290" stroke-width="28"/><path d="m250-20 80 560M560-20l50 560M90-20l50 560" stroke-width="15"/><path d="M-20 150 720 90M-20 480l740-50M-20 260l740-55" stroke-width="10"/></g><path d="M350 268c0-24 18-42 40-42s40 18 40 42c0 29-40 64-40 64s-40-35-40-64z" fill="#2E7A75"/><circle cx="390" cy="267" r="14" fill="#fff"/></svg><button class="btn" type="button" data-map={C.embed}>Show Google map</button></div>
 </div>

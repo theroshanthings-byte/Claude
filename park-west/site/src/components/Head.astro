@@ -11,7 +11,7 @@ const clinic = {
   image: abs("/img/og.jpg"), logo: abs("/apple-touch-icon.png"), telephone: C.tel, email: C.email,
   address: { "@type": "PostalAddress", streetAddress: `${C.street}, ${C.area}`, addressLocality: C.city, addressRegion: C.state, postalCode: C.pin, addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: C.lat, longitude: C.lng }, hasMap: C.map,
-  openingHoursSpecification: [["09:30", "13:30"], ["16:30", "19:30"]].map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens, closes })),
+  openingHoursSpecification: C.week.flatMap(([dayOfWeek, w]) => w.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek, opens, closes }))),
   areaServed: { "@type": "City", name: C.city }, medicalSpecialty: "Dentistry", sameAs: [C.ig, C.fb], employee: { "@id": abs("/dr-abhishek-john-samuel#doctor") },
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Dental services", itemListElement: SERVICES.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: abs("/" + s.slug) } })) },
 };

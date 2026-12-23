@@ -158,3 +158,8 @@ body{font-size:1.0625rem;}.ft{padding-bottom:96px}.logo img{width:172px}.hd-r .b
 @media(max-width:800px){.rev .wrap,.led-in{grid-template-columns:minmax(0,1fr)}.hero-doc{height:100%}.doc-v{margin:0}.doc-v img,.ph-doc img{width:auto;height:min(112vw,520px);margin-inline:0}.cta-doc{width:auto;height:min(104vw,480px);margin-inline:auto}.led-in>img{order:1;height:min(84vw,360px)}.led-in{padding-top:32px;gap:8px}.led-t{padding-bottom:0}}
 @media(min-width:801px){.nameplate{right:56px}.arcs{left:55%;width:112%;-webkit-mask:linear-gradient(90deg,#0000 2%,#000 22%);mask:linear-gradient(90deg,#0000 2%,#000 22%)}.doc{padding-top:36px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Opening hours */
+.hrs{display:grid;gap:8px}.hrs li{display:grid;grid-template-columns:76px 1fr;gap:12px}.hrs b{font-weight:600}.hrs abbr{text-decoration:none}.hrs li>span{display:grid}.hrs b{white-space:nowrap}.hrs li>span>span{white-space:nowrap}.hrs li>span>span+span:before{content:"and ";}.ft .hrs li{grid-template-columns:72px 1fr;gap:8px}.ft .hrs+.dim{margin-top:10px}
+.hint{font-size:.9375rem;color:var(--ink);background:var(--mist);border-radius:8px;padding:10px 14px;margin-top:8px}.hint:empty{display:none}
+@media(max-width:800px){.ft-top>div:has(.hrs){grid-column:1/-1}.ft-top>*{min-width:0}}
+@media(max-width:400px){.kv div:has(.hrs){grid-template-columns:minmax(0,1fr);gap:8px}}

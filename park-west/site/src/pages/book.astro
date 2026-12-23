@@ -1,11 +1,11 @@
 ---
-import Page from "../components/Page.astro"; import BookForm from "../components/BookForm.astro"; import Icon from "../components/Icon.astro"; import Loc from "../components/Loc.astro"; import Stars from "../components/Stars.astro"; import { C } from "../data/clinic";
+import Page from "../components/Page.astro"; import BookForm from "../components/BookForm.astro"; import Icon from "../components/Icon.astro"; import Loc from "../components/Loc.astro"; import Stars from "../components/Stars.astro"; import Hours from "../components/Hours.astro"; import { C } from "../data/clinic";
 ---
 <Page title="Book a Dentist Appointment in Coimbatore | Park-West®" desc="Request an appointment at Park-West Family Dentistry® in Saibaba Colony, Coimbatore. Send the form, call 93843 54888 or message us on WhatsApp." crumbs={[["Book", "/book"]]} h1={["Book your", "consultation", ""]} lead="Send a request and we will call or WhatsApp you to confirm the time. It is not booked until we reply." cta={false}>
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap bk">
     <div><BookForm /><p class="note">How we use your details: <a href="/privacy">privacy policy</a>. Booking follows our <a href="/terms">terms</a>.</p></div>
     <aside style="display:grid;gap:22px;align-content:start"><div class="who"><img src="/img/dr-face.webp" alt="" width="240" height="240" /><p><b>{C.dr}</b><span>MDS, Endodontics. Reg. No. {C.drReg}</span></p></div><Stars /><h2 style="font-size:1.75rem">Rather talk?</h2><div class="row"><a class="btn" href={"tel:" + C.tel}><Icon n="phone" />{C.phone}</a><a class="btn out" href={C.wa}><Icon n="wa" />WhatsApp</a></div>
-      <dl class="kv"><div><dt>Hours</dt><dd>{C.days}<br />{C.hours.map(h => <>{h[1]}<br /></>)}{C.closed}</dd></div><div><dt>Address</dt><dd>{C.street}, {C.area}, {C.city} {C.pin}</dd></div></dl>
+      <dl class="kv"><div><dt>Hours</dt><dd><Hours /></dd></div><div><dt>Address</dt><dd>{C.street}, {C.area}, {C.city} {C.pin}</dd></div></dl>
       <div class="warn" style="background:var(--mist);margin:0"><b>In pain now?</b><p>Call instead of using the form.</p><p><a class="lnk" href="/dental-emergency">What to do right now</a></p></div></aside>
   </div></section>
   <section class="sec mist"><div class="wrap"><Loc /></div></section>

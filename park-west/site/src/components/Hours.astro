@@ -1,0 +1,5 @@
+---
+import { C, HOURS } from "../data/clinic";
+const short = (d: string[]) => d.map(x => x.slice(0, 3)).join(", ");
+---
+<ul class="hrs">{HOURS.map(r => <li><b><abbr title={r.days.join(" and ")}>{short(r.days)}</abbr></b><span>{r.spans.map(s => <span>{s}</span>)}</span></li>)}<li><b><abbr title="Sunday">Sun</abbr></b><span>Closed</span></li></ul>
